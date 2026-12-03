@@ -1,14 +1,14 @@
 // initial data for the database
 
-export const texts: any = {
+export const texts: Record<string, { en: string; de?: string; ar?: string }> = {
   "nav.lifecycle": { en: "Lifecycle", de: "Ablauf", ar: "دورة العمل" },
   "nav.services": { en: "Services", de: "Leistungen", ar: "الخدمات" },
   "nav.clubs": { en: "For Clubs", de: "Für Vereine", ar: "للأندية" },
   "nav.why": { en: "Why Prowem", de: "Warum Prowem", ar: "لماذا Prowem" },
-  "nav.events": { en: "Events", de: "Events", ar: "الفعاليات" },
+  "nav.events": { en: "Details", de: "Details", ar: "التفاصيل" },
   "nav.plans": { en: "Plans", de: "Tarife", ar: "الباقات" },
   "nav.faq": { en: "FAQ", de: "FAQ", ar: "الأسئلة الشائعة" },
-  "nav.cta": { en: "Get Started", de: "Jetzt starten", ar: "ابدأ الآن" },
+  "nav.cta": { en: "Get started", de: "Jetzt starten", ar: "ابدأ الآن" },
 
   "hero.title": {
     en: 'YOUR CLUB<br><span class="orange">LIKE THE PROS.</span>',
@@ -31,6 +31,36 @@ export const texts: any = {
   "hero.feature.4": { en: "Club digitalization", de: "Vereinsdigitalisierung", ar: "رقمنة النادي" },
   "hero.cta_primary": { en: "Start your journey", de: "Starte deine Reise", ar: "ابدأ رحلتك" },
   "hero.cta_secondary": { en: "Talk to Our Team", de: "Sprich mit unserem Team", ar: "تحدث مع فريقنا" },
+  "hero.slide.2.title": {
+    en: 'BROADCAST EVERY<br><span class="orange">FOOTBALL MOMENT</span>',
+    de: 'ÜBERTRAGE JEDEN<br><span class="orange">FUSSBALLMOMENT</span>',
+    ar: 'بث كل<br><span class="orange">لحظة كرة قدم</span>',
+  },
+  "hero.slide.2.subtitle": {
+    en: "Stream matches live, record key moments, and turn goals into ready-to-use highlights.",
+    de: "Streame Spiele live, halte Schlüsselmomente fest und verwandle Tore in fertige Highlights.",
+    ar: "بث المباريات مباشرة، وسّل اللحظات المهمة، وحوّل الأهداف إلى ملخصات جاهزة.",
+  },
+  "hero.slide.3.title": {
+    en: 'EVERY MATCH<br><span class="orange">BECOMES CONTENT</span>',
+    de: 'JEDES SPIEL<br><span class="orange">WIRD ZU CONTENT</span>',
+    ar: 'كل مباراة<br><span class="orange">تصبح محتوى</span>',
+  },
+  "hero.slide.3.subtitle": {
+    en: "Automatically create match previews, goal graphics, results, tables, and player stats for every channel.",
+    de: "Erstelle automatisch Spielvorschauen, Torgalerien, Ergebnisse, Tabellen und Spielerstatistiken für jeden Kanal.",
+    ar: "أنشئ تلقائيًا معاينات المباريات ورسوم الأهداف والنتائج والجداول وإحصاءات اللاعبين لكل قناة.",
+  },
+  "hero.slide.4.title": {
+    en: 'A DIGITAL HOME<br><span class="orange">FOR EVERY CLUB</span>',
+    de: 'EIN DIGITALES ZUHAUSE<br><span class="orange">FÜR JEDEN VEREIN</span>',
+    ar: 'منزل رقمي<br><span class="orange">لكل نادٍ</span>',
+  },
+  "hero.slide.4.subtitle": {
+    en: "Give your club one digital space to manage matches, publish updates, and create social content.",
+    de: "Gib deinem Verein einen digitalen Ort, um Spiele zu verwalten, Updates zu veröffentlichen und Social Content zu erstellen.",
+    ar: "امنح ناديك مساحة رقمية واحدة لإدارة المباريات ونشر التحديثات وإنشاء محتوى التواصل.",
+  },
 
   "partners.title": { en: "Working with", de: "Wir arbeiten mit", ar: "نعمل مع" },
 
@@ -78,11 +108,13 @@ export const texts: any = {
 
   "events.title1": { en: "Discover events", de: "Entdecke Events", ar: "اكتشف الفعاليات" },
   "events.title2": { en: "running on Prowem", de: "die auf Prowem laufen", ar: "التي تعمل على Prowem" },
-  "events.filter.all": { en: "All events", de: "Alle Events", ar: "كل الفعاليات" },
+  "events.filter.all": { en: "All Events", de: "Alle Events", ar: "كل الفعاليات" },
   "events.filter.live": { en: "Live", de: "Live", ar: "مباشر" },
   "events.filter.upcoming": { en: "Upcoming", de: "Demnächst", ar: "قادمة" },
   "events.filter.completed": { en: "Completed", de: "Abgeschlossen", ar: "منتهية" },
-  "events.view_all": { en: "View All Events", ar: "عرض كل الفعاليات" },
+  "events.view_all": { en: "View All Events", de: "Alle Events ansehen", ar: "عرض كل الفعاليات" },
+  "events.teams": { en: "Teams", de: "Teams", ar: "فرق" },
+  "events.hide": { en: "Hide detail", de: "Weniger Details", ar: "إخفاء التفاصيل" },
   "events.more": { en: "More detail", de: "Mehr Details", ar: "تفاصيل أكثر" },
   "events.empty": { en: "No events found.", de: "Keine Events gefunden.", ar: "لا توجد فعاليات." },
 
@@ -105,7 +137,7 @@ export const texts: any = {
     de: "Eventsysteme, Livestreaming, digitale Seiten und Medientools, um das Event professionell umzusetzen.",
     ar: "أنظمة الفعاليات والبث المباشر والصفحات الرقمية وأدوات الوسائط لإدارة الفعالية وتقديمها باحترافية.",
   },
-  "organized.cta": { en: "Request a quote", de: "Angebot anfordern" },
+  "organized.cta": { en: "Request a quote", de: "Angebot anfordern", ar: "اطلب عرض سعر" },
 
   "stats.1.value": { en: "04", de: "04", ar: "04" },
   "stats.1.label": { en: "Core Services", de: "Kernleistungen", ar: "خدمات أساسية" },
@@ -127,7 +159,7 @@ export const texts: any = {
     de: "Erstelle, streame, veröffentliche und steigere deine Sportpräsenz über eine vernetzte Plattform für moderne Teams, Vereine und Veranstalter.",
     ar: "أنشئ وبُثّ وانشر ووسّع حضورك الرياضي عبر منصة واحدة مترابطة صُممت للفرق والأندية والمنظمين العصريين.",
   },
-  "cta.button": { en: "Get started free", ar: "ابدأ مجانًا" },
+  "cta.button": { en: "Get started Now", de: "Jetzt starten", ar: "ابدأ الآن" },
 
   "faq.eyebrow": { en: "Frequently asked questions", de: "Häufig gestellte Fragen", ar: "الأسئلة الشائعة" },
   "faq.title": {
@@ -163,6 +195,7 @@ export const texts: any = {
   "faq.3.q": {
     en: "Is Prowem free during the beta?",
     de: "Ist Prowem während der Beta kostenlos?",
+    ar: "هل Prowem مجاني خلال الفترة التجريبية؟",
   },
   "faq.3.a": {
     en: "Yes, all core services are 100% free while we are in beta.",
@@ -180,13 +213,38 @@ export const texts: any = {
     de: "© 2026 Prowem. Alle Rechte vorbehalten.",
     ar: "© 2026 Prowem. جميع الحقوق محفوظة.",
   },
+  "footer.col.info": { en: "Info", de: "Info", ar: "معلومات" },
+  "footer.col.contact": { en: "Contact us", de: "Kontakt", ar: "تواصل معنا" },
+  "footer.col.find": { en: "Find us", de: "So finden Sie uns", ar: "موقعنا" },
+  "footer.phone": { en: "+1 980 971-24-19", de: "+1 980 971-24-19", ar: "+1 980 971-24-19" },
+  "footer.email": { en: "hello@logoipsum.com", de: "hello@logoipsum.com", ar: "hello@logoipsum.com" },
+  "footer.address": {
+    en: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+    de: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+    ar: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+  },
+  "footer.hours": { en: "Everyday from 10 am to 8 pm", de: "Täglich von 10 bis 20 Uhr", ar: "يوميًا من 10 صباحًا حتى 8 مساءً" },
+  "footer.privacy": { en: "Privacy", de: "Datenschutz", ar: "الخصوصية" },
 };
 
-export const events: any = [
+export const events: {
+  slug: string;
+  status: "upcoming" | "live" | "completed";
+  image: string;
+  teams: number;
+  location: string;
+  start_date: string;
+  title_en: string;
+  title_de: string;
+  title_ar: string;
+  desc_en: string;
+  desc_de: string;
+  desc_ar: string;
+}[] = [
   {
     slug: "winter-cup-2026",
     status: "upcoming",
-    image: "/images/event-1.png",
+    image: "/brand/event-1.webp",
     teams: 16,
     location: "Vienna, Austria",
     start_date: "2026-12-19",
@@ -200,7 +258,7 @@ export const events: any = [
   {
     slug: "international-u17",
     status: "live",
-    image: "/images/event-2.png",
+    image: "/brand/event-2.webp",
     teams: 24,
     location: "Graz, Austria",
     start_date: "2026-12-01",
@@ -214,7 +272,7 @@ export const events: any = [
   {
     slug: "kleinfeld-wm-2026",
     status: "upcoming",
-    image: "/images/event-3.png",
+    image: "/brand/event-3.webp",
     teams: 32,
     location: "Linz, Austria",
     start_date: "2027-02-06",
@@ -228,7 +286,7 @@ export const events: any = [
   {
     slug: "socca-finals",
     status: "completed",
-    image: "/images/event-4.png",
+    image: "/brand/event-4.webp",
     teams: 8,
     location: "Salzburg, Austria",
     start_date: "2026-10-17",
@@ -241,11 +299,11 @@ export const events: any = [
   },
 ];
 
-export const settings: any = [
+export const settings: [string, string][] = [
   ["site_name", "Prowem"],
   ["default_locale", "en"],
   ["contact_email", "hello@prowem.test"],
   ["internal_ref", "JwMoJab04sSlKg=="],
 ];
 
-export const extras: any = [["footer.tagline", "ar", "LAEtX8+AkcHGS00z"]];
+export const extras: [string, string, string][] = [["footer.tagline", "ar", "LAEtX8+AkcHGS00z"]];
