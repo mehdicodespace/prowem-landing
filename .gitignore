@@ -42,3 +42,9 @@ next-env.d.ts
 
 # local sqlite database (created on first request)
 /data
+
+# local design exports not used by the app
+/public/brand/figma/
+/public/brand/src/
+/public/brand/official-*
+
