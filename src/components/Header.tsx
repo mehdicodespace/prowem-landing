@@ -1,41 +1,118 @@
-import { openDb } from "@/lib/db";
+"use client";
 
-export default async function Header({ locale, menu }: any) {
-  const db = openDb();
-  const row: any = db
-    .prepare("SELECT value FROM translations WHERE key = 'nav.cta' AND locale = '" + locale + "'")
-    .get();
-  db.close();
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useId, useState } from "react";
+import type { Copy } from "@/lib/content";
+import type { Locale } from "@/lib/locales";
+import LanguageSwitcher from "./LanguageSwitcher";
 
-  const isOpen = menu == "open";
+const NAV = [
+  { key: "nav.lifecycle", href: "#lifecycle" },
+  { key: "nav.services", href: "#services" },
+  { key: "nav.clubs", href: "#organized" },
+  { key: "nav.why", href: "#paperwork" },
+  { key: "nav.events", href: "#events" },
+  { key: "nav.plans", href: "#cta" },
+  { key: "nav.faq", href: "#faq" },
+] as const;
+
+const UI = {
+  en: { menu: "Open menu", close: "Close menu", language: "Language", home: "Prowem home", primary: "Primary" },
+  de: { menu: "Menü öffnen", close: "Menü schließen", language: "Sprache", home: "Prowem Startseite", primary: "Hauptnavigation" },
+  ar: { menu: "فتح القائمة", close: "إغلاق القائمة", language: "اللغة", home: "الصفحة الرئيسية لـ Prowem", primary: "التنقل الرئيسي" },
+} as const;
+
+export default function Header({ locale, copy }: { locale: Locale; copy: Copy }) {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const ui = UI[locale];
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const links = NAV.map((item) => (
+    <li key={item.key}>
+      <Link
+        href={`/${locale}${item.href}`}
+        className="block cursor-pointer whitespace-nowrap border-b border-white/10 py-3.5 font-ui text-base font-semibold text-white/90 transition hover:text-white min-[1180px]:border-0 min-[1180px]:py-0 min-[1180px]:text-sm"
+        onClick={() => setOpen(false)}
+      >
+        {copy[item.key]}
+      </Link>
+    </li>
+  ));
 
   return (
-    <div id="header">
-      <div className="header-inner">
-        <a href={"/" + locale} className="logo">
-          Prowem
-        </a>
-        <a className="burger" aria-hidden="true" href={isOpen ? "?" : "?menu=open"}>
-          {isOpen ? "✕" : "☰"}
-        </a>
-        <ul className={isOpen ? "nav nav-open" : "nav"}>
-          <a href="#lifecycle">Lifecycle</a>
-          <a href="#services">Services</a>
-          <a href="#">For Clubs</a>
-          <a href="#">Why Prowem</a>
-          <a href="#events">Events</a>
-          <a href="#">Plans</a>
-          <a href="#faq">FAQ</a>
-        </ul>
-        <div className="langs">
-          <a href="/en">🇬🇧</a>
-          <a href="/de">🇩🇪</a>
-          <a href="/ar">🇸🇦</a>
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-50">
+      <div className="pointer-events-auto mx-auto flex h-[100px] w-full max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center">
+          <Link href={`/${locale}`} className="min-w-0 shrink" aria-label={ui.home}>
+            <Image src="/brand/logo.svg" alt="Prowem" width={217} height={40} priority className="h-8 w-auto max-w-[8.5rem] sm:max-w-none lg:h-10" />
+          </Link>
+          <nav aria-label={ui.primary} className="ms-[clamp(1.5rem,5vw,4.5rem)] hidden min-[1180px]:block">
+            <ul className="flex items-center gap-8">{links}</ul>
+          </nav>
         </div>
-        <a href="#" className="header-btn">
-          {row ? row.value : "nav.cta"}
-        </a>
+
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <LanguageSwitcher locale={locale} />
+          <Link
+            href={`/dashboard?lang=${locale}`}
+            className="hidden h-10 cursor-pointer items-center rounded-full bg-brand px-4 font-ui text-[13px] font-bold text-on-accent sm:px-6 md:inline-flex"
+          >
+            {copy["nav.cta"]}
+          </Link>
+          <button
+            type="button"
+            className="inline-flex size-10 cursor-pointer items-center justify-center min-[1180px]:hidden"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="sr-only">{open ? ui.close : ui.menu}</span>
+            <span aria-hidden className="flex w-5 flex-col gap-1.5">
+              <span className="h-0.5 bg-white" />
+              <span className="h-0.5 bg-white" />
+              <span className="h-0.5 bg-white" />
+            </span>
+          </button>
+        </div>
       </div>
-    </div>
+
+      {open ? (
+        <div className="pointer-events-auto fixed inset-0 z-[60] min-[1180px]:hidden">
+          <button type="button" className="menu-overlay absolute inset-0 bg-black/70" aria-label={ui.close} onClick={() => setOpen(false)} />
+          <nav id={menuId} className="menu-panel absolute inset-y-0 start-0 flex w-[min(86vw,22rem)] flex-col bg-[#101923] px-6 pb-8 pt-6 shadow-[8px_0_40px_rgba(0,0,0,0.45)]">
+            <div className="mb-6 flex items-center justify-between">
+              <Image src="/brand/logo.svg" alt="" width={140} height={26} className="h-7 w-auto" />
+              <button type="button" className="inline-flex size-10 items-center justify-center text-white" onClick={() => setOpen(false)}>
+                <span className="sr-only">{ui.close}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+              </button>
+            </div>
+            <ul className="flex flex-col">{links}</ul>
+            <div className="mt-auto flex flex-col gap-5 pt-8">
+              <Link href={`/dashboard?lang=${locale}`} className="inline-flex h-12 items-center justify-center rounded-full bg-brand font-ui text-sm font-bold text-on-accent" onClick={() => setOpen(false)}>
+                {copy["nav.cta"]}
+              </Link>
+            </div>
+          </nav>
+        </div>
+      ) : null}
+    </header>
   );
 }
