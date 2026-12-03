@@ -1,79 +1,145 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useContent, t } from "@/lib/api";
-import { useIsMobile } from "@/lib/useIsMobile";
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import type { Copy } from "@/lib/content";
+import type { Locale } from "@/lib/locales";
+import { useDwellProgress } from "@/hooks/useDwellProgress";
+import { MaskIcon, RichTitle } from "./ui";
 
-const icons = ["🏆", "🎥", "📱", "⚽"];
+const SLIDES = [
+  { desktop: "/brand/hero-bg.webp", mobile: "/brand/hero-bg-sm.webp", accent: "#ff6249", icon: "cup", feature: "hero.feature.1" },
+  { desktop: "/brand/hero-live.webp", mobile: "/brand/hero-live.webp", accent: "#3ddc84", icon: "video", feature: "hero.feature.2" },
+  { desktop: "/brand/hero-social.webp", mobile: "/brand/hero-social.webp", accent: "#b06bff", icon: "mobile", feature: "hero.feature.3" },
+  { desktop: "/brand/hero-digital.webp", mobile: "/brand/hero-digital.webp", accent: "#3b9bff", icon: "club", feature: "hero.feature.4" },
+] as const;
 
-export default function Hero({ locale }: any) {
-  const content = useContent(locale);
-  const isMobile = useIsMobile();
-  const [liveCount, setLiveCount] = useState(0);
+const DWELL_MS = 7000;
 
-  // parallax effect for the picture
+function splitLabel(value: string) {
+  const index = value.indexOf(" ");
+  if (index === -1) return [value];
+  return [value.slice(0, index), value.slice(index + 1)];
+}
+
+function controlLabel(locale: Locale, direction: "prev" | "next") {
+  if (locale === "ar") return direction === "prev" ? "الشريحة السابقة" : "الشريحة التالية";
+  if (locale === "de") return direction === "prev" ? "Vorherige Folie" : "Nächste Folie";
+  return direction === "prev" ? "Previous slide" : "Next slide";
+}
+
+export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
+  const [index, setIndex] = useState(0);
+  const [compact, setCompact] = useState(false);
+  const shown = compact ? 0 : index;
+  const slide = SLIDES[shown];
+
   useEffect(() => {
-    // jquery crashes on the server so it has to be loaded here
-    const $ = require("jquery");
+    const query = window.matchMedia("(max-width: 767px)");
+    const apply = () => setCompact(query.matches);
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
 
-    // how many events are live right now
-    $.ajax({
-      url: "/api/events?locale=" + locale + "&status=live",
-      async: false,
-      success: function (res: any) {
-        setLiveCount(res.data.length);
-      },
-    });
+  const advance = useCallback(() => {
+    setIndex((value) => (value + 1) % SLIDES.length);
+  }, []);
+  const progress = useDwellProgress(index, compact, DWELL_MS, advance);
 
-    $(window).on("scroll", function () {
-      const y: any = $(window).scrollTop();
-      $(".hero-scene").css("background-position", "center " + y * 0.4 + "px");
-      if (y > 50) {
-        $("#header").css("box-shadow", "0 2px 10px rgba(255,102,0,0.5)");
-      } else {
-        $("#header").css("box-shadow", "none");
-      }
-    });
-  });
-
-  if (!content) {
-    return <div className="loading">Loading...</div>;
-  }
+  const go = (next: number) => {
+    setIndex((next + SLIDES.length) % SLIDES.length);
+  };
 
   return (
-    <div className="hero">
-      <div className="hero-top">
-        <div className="hero-left">
-          <div className="hero-live">● {liveCount} live now</div>
-          <div className="hero-title" id="title" dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}></div>
-          <p className="hero-sub">{isMobile ? t(content, "hero.tagline") : t(content, "hero.subtitle")}</p>
-          <div className="hero-features">
-            {[1, 2, 3, 4].map((i) => (
-              <div className="hero-feature" key={Math.random()}>
-                <span>{icons[i - 1]}</span> {t(content, "hero.feature." + i)}
-              </div>
-            ))}
+    <section
+      className="relative min-h-[680px] overflow-hidden bg-canvas lg:min-h-[920px]"
+      aria-labelledby="hero-title"
+      style={{ "--hero-accent": slide.accent, transition: "--hero-accent 280ms ease" } as CSSProperties}
+    >
+      <link rel="preload" as="image" href="/brand/hero-bg-sm.webp" fetchPriority="high" media="(max-width: 767px)" />
+      <link rel="preload" as="image" href="/brand/hero-bg.webp" fetchPriority="high" media="(min-width: 768px)" />
+      {SLIDES.map((item, itemIndex) => (
+        <picture key={item.desktop} className={`hero-frame transition-opacity duration-700 ease-out ${itemIndex === shown ? "opacity-100" : "pointer-events-none opacity-0"} ${compact && itemIndex > 0 ? "hidden" : ""}`}>
+          <source media="(min-width: 768px)" srcSet={item.desktop} />
+          <img
+            src={item.mobile}
+            alt=""
+            width={1672}
+            height={941}
+            fetchPriority={itemIndex === 0 ? "high" : "low"}
+            decoding="async"
+            className="hero-photo"
+          />
+        </picture>
+      ))}
+      <div className="hero-copy-scrim pointer-events-none absolute inset-y-0 left-0" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-[140px] bg-gradient-to-t from-canvas to-transparent" aria-hidden />
+
+      <div className="relative mx-auto flex w-full max-w-[1520px] flex-col px-4 pb-28 pt-[76px] sm:px-6 md:pt-[108px] lg:min-h-[920px] lg:px-8 lg:pb-24">
+        <div className="hero-copy w-full max-w-[520px] pt-1 text-center md:pt-10 md:text-start lg:pt-16 xl:max-w-[560px]">
+          <h1 id="hero-title" className="font-display text-[2.35rem] uppercase leading-[0.88] text-white md:text-[clamp(2.7rem,5.4vw,5.25rem)] md:leading-[0.92]">
+            <RichTitle value={copy["hero.title"]} />
+          </h1>
+          <p className="mx-auto mt-3 max-w-[460px] text-[15px] font-light leading-5 text-white/90 md:hidden">{copy["hero.tagline"]}</p>
+          <p className="mt-5 hidden max-w-[460px] text-[17px] font-light leading-6 text-white/90 md:block">{copy["hero.subtitle"]}</p>
+
+          <ul id="lifecycle" className="mt-8 hidden max-w-[440px] grid-cols-2 gap-x-3 gap-y-4 md:grid xl:flex xl:max-w-none xl:flex-nowrap xl:items-center">
+            {SLIDES.map((item, itemIndex) => {
+              const active = itemIndex === index;
+              return (
+                <li key={item.feature} className="flex min-w-0 items-center">
+                  {itemIndex > 0 ? <span aria-hidden className="mx-3 hidden h-11 w-px bg-white/25 xl:block" /> : null}
+                  <button type="button" className="flex min-w-0 items-center gap-2.5 text-start" aria-current={active ? "true" : undefined} onClick={() => go(itemIndex)}>
+                    <MaskIcon name={item.icon} className="size-10 shrink-0 transition-colors duration-300 ease-out" colorClass="text-[var(--hero-accent)]" />
+                    <span className={`font-ui text-[15px] leading-tight transition-colors duration-300 ease-out ${active ? "font-extrabold text-white" : "font-semibold text-[#c5ccd3]"}`}>
+                      {splitLabel(copy[item.feature]).map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-4 flex flex-col items-center gap-8 sm:items-start md:mt-10 md:flex-row md:items-center">
+            <Link href={`/${locale}#cta`} className="inline-flex h-12 w-full max-w-md items-center justify-center gap-3 rounded-full bg-brand pe-5 ps-8 font-ui text-sm font-bold text-on-accent md:w-auto">
+              {copy["hero.cta_primary"]}
+              <Image src="/brand/icon-arrow.svg" alt="" width={24} height={24} className="rtl:rotate-180" />
+            </Link>
+            <Link href={`/${locale}#organized`} className="hidden border-b border-white/80 pb-0.5 font-ui text-sm font-semibold text-white md:inline">
+              {copy["hero.cta_secondary"]}
+            </Link>
           </div>
-          <div className="hero-buttons">
-            <div
-              className="btn-orange"
-              role="btn"
-              onClick={() => {
-                window.location.href = "#events";
-              }}
-            >
-              {t(content, "hero.cta_primary")} →
-            </div>
-            <a href="javascript:void(0)" className="link-white">
-              {t(content, "hero.cta_secondary")}
-            </a>
-          </div>
-        </div>
-        <div className="hero-right">
-          <img src="/images/hero-cards.png" />
         </div>
       </div>
-      <div className="hero-scene" style={{ backgroundImage: "url(/images/hero-scene.png)" }}></div>
-    </div>
+
+      <div className="hero-timer hidden md:block">
+        <div className="flex items-center justify-end gap-1 text-white">
+          <button type="button" className="hero-control" aria-label={controlLabel(locale, "prev")} onClick={() => go(index - 1)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden className="rtl:rotate-180">
+              <path d="M14.5 6.5 9 12l5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <span className="min-w-[3.25rem] text-center font-ui text-sm font-bold tabular-nums">
+            {index + 1}
+            <span className="mx-1 font-medium text-white/70">/</span>
+            {SLIDES.length}
+          </span>
+          <button type="button" className="hero-control" aria-label={controlLabel(locale, "next")} onClick={() => go(index + 1)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden className="rtl:rotate-180">
+              <path d="M9.5 6.5 15 12l-5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <div className="mx-1 mt-1 h-px overflow-hidden rounded-full bg-white/35">
+          <div className="h-full bg-[var(--hero-accent)]" style={{ width: `${progress}%` }} />
+        </div>
+      </div>
+    </section>
   );
 }
