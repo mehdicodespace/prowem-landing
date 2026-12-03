@@ -1,0 +1,35 @@
+{
+  "name": "prowem-landing",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/preflight.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/preflight.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "axios": "^1.22.0",
+    "better-sqlite3": "^13.2.0",
+    "jquery": "^4.1.0",
+    "lodash": "^4.18.1",
+    "moment": "^2.31.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/jquery": "^4.0.1",
+    "@types/lodash": "^4.17.28",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5"
+  }
+}
