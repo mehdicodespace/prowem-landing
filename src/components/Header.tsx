@@ -25,8 +25,21 @@ const UI = {
 
 export default function Header({ locale, copy }: { locale: Locale; copy: Copy }) {
   const [open, setOpen] = useState(false);
+  const [desktopNav, setDesktopNav] = useState(false);
   const menuId = useId();
   const ui = UI[locale];
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1180px)");
+    const apply = () => {
+      const wide = query.matches;
+      setDesktopNav(wide);
+      if (wide) setOpen(false);
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -66,11 +79,11 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <LanguageSwitcher locale={locale} />
           <Link
             href={`/dashboard?lang=${locale}`}
-            className="hidden h-10 cursor-pointer items-center rounded-full bg-brand px-4 font-ui text-[13px] font-bold text-on-accent sm:px-6 md:inline-flex"
+            className="hidden h-11 cursor-pointer items-center rounded-full bg-brand px-6 font-ui text-sm font-bold text-on-accent md:inline-flex"
           >
             {copy["nav.cta"]}
           </Link>
@@ -91,8 +104,8 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
         </div>
       </div>
 
-      {open ? (
-        <div className="pointer-events-auto fixed inset-0 z-[60] min-[1180px]:hidden">
+      {open && !desktopNav ? (
+        <div className="pointer-events-auto fixed inset-0 z-[60]">
           <button type="button" className="menu-overlay absolute inset-0 bg-black/70" aria-label={ui.close} onClick={() => setOpen(false)} />
           <nav id={menuId} className="menu-panel absolute inset-y-0 start-0 flex w-[min(86vw,22rem)] flex-col bg-[#101923] px-6 pb-8 pt-6 shadow-[8px_0_40px_rgba(0,0,0,0.45)]">
             <div className="mb-6 flex items-center justify-between">
@@ -106,7 +119,7 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
             </div>
             <ul className="flex flex-col">{links}</ul>
             <div className="mt-auto flex flex-col gap-5 pt-8">
-              <Link href={`/dashboard?lang=${locale}`} className="inline-flex h-12 items-center justify-center rounded-full bg-brand font-ui text-sm font-bold text-on-accent" onClick={() => setOpen(false)}>
+              <Link href={`/dashboard?lang=${locale}`} className="inline-flex h-[3.25rem] items-center justify-center rounded-full bg-brand font-ui text-[15px] font-bold text-on-accent" onClick={() => setOpen(false)}>
                 {copy["nav.cta"]}
               </Link>
             </div>

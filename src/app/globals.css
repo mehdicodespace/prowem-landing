@@ -230,12 +230,17 @@ summary {
     display: flex;
     width: max-content;
     max-width: min(960px, calc(100vw - 4rem));
-    margin-top: 2rem;
+    margin-top: 3.5rem;
     margin-left: 0;
     margin-right: auto;
     flex-wrap: wrap;
     align-items: center;
-    row-gap: 0.75rem;
+    column-gap: 0;
+    row-gap: 0.85rem;
+  }
+
+  .hero-cta-row {
+    margin-top: 3.5rem;
   }
 
   [dir="rtl"] .hero-features {
@@ -264,6 +269,7 @@ summary {
 .hero-frame {
   position: absolute;
   inset: 0;
+  z-index: 0;
 }
 
 .hero-photo {
@@ -274,34 +280,56 @@ summary {
 }
 
 .hero-copy-scrim {
-  width: min(100%, 640px);
-  background: linear-gradient(to right, rgba(9, 16, 23, 0.82) 0%, rgba(9, 16, 23, 0.45) 58%, transparent 100%);
+  width: min(100%, 620px);
+  background: linear-gradient(to right, rgba(9, 16, 23, 0.76) 0%, rgba(9, 16, 23, 0.4) 56%, transparent 94%);
 }
 
 .hero-timer {
   position: absolute;
-  right: 4.25rem;
-  bottom: 3.25rem;
-  z-index: 2;
-  width: 8.75rem;
+  right: 10.5rem;
+  bottom: 6.75rem;
+  z-index: 30;
+  display: flex;
+  width: 15.25rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+.hero-timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  color: white;
+}
+
+.hero-timer-track {
+  height: 3px;
+  overflow: hidden;
   border-radius: 999px;
-  background: rgba(9, 16, 23, 0.38);
-  padding: 0.35rem 0.85rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.hero-timer-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  transition: background-color 280ms ease;
 }
 
 .hero-control {
   display: grid;
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
   place-items: center;
-  border-radius: 999px;
-  color: white;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .hero-control:hover {
-  background: rgba(255, 255, 255, 0.12);
+  color: white;
 }
 
 @media (max-width: 767px) {
@@ -372,11 +400,12 @@ summary {
 @media (min-width: 768px) {
   .hero-photo {
     object-position: 90% 18%;
+    transform: none;
   }
 
   .hero-copy-scrim {
     width: min(100%, 640px);
-    background: linear-gradient(to right, rgba(9, 16, 23, 0.9) 0%, rgba(9, 16, 23, 0.7) 64%, transparent 100%);
+    background: linear-gradient(to right, rgba(9, 16, 23, 0.82) 0%, rgba(9, 16, 23, 0.52) 60%, transparent 100%);
   }
 
 }
@@ -384,18 +413,41 @@ summary {
 @media (min-width: 1180px) {
   .hero-photo {
     object-position: right 16%;
+    transform: none;
   }
 
   .hero-copy-scrim {
-    width: min(54%, 720px);
-    background: linear-gradient(to right, rgba(9, 16, 23, 0.82) 0%, rgba(9, 16, 23, 0.62) 48%, rgba(9, 16, 23, 0.18) 78%, transparent 100%);
+    z-index: 1;
+    width: min(50%, 660px);
+    background: linear-gradient(to right, rgba(9, 16, 23, 0.78) 0%, rgba(9, 16, 23, 0.5) 46%, rgba(9, 16, 23, 0.1) 72%, transparent 100%);
+  }
+
+  .hero-features {
+    margin-top: 4rem;
+  }
+
+  .hero-cta-row {
+    margin-top: 4rem;
   }
 
   .hero-timer {
-    right: 5.5rem;
-    bottom: 4.25rem;
+    right: 14.5rem;
+    bottom: 7.5rem;
+    width: 15.75rem;
   }
 
+}
+
+[dir="rtl"] .hero-timer {
+  right: 10.5rem;
+  left: auto;
+}
+
+@media (min-width: 1180px) {
+  [dir="rtl"] .hero-timer {
+    right: 14.5rem;
+    left: auto;
+  }
 }
 
 .hero-copy-swap {
@@ -501,6 +553,24 @@ h3,
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
+}
+
+#services-title {
+  font-family: var(--font-condensed), "Arial Narrow", sans-serif;
+  font-size: clamp(2.35rem, 4.5vw, 4.5rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+[dir="rtl"] #services-title {
+  font-family: var(--font-arabic-display), var(--font-ubuntu), sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  zoom: 1;
 }
 
 .font-ui {

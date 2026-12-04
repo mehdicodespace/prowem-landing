@@ -72,11 +72,11 @@ export default function LanguageSwitcher({ locale }: { locale: Locale }) {
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`${MENU_LABEL[locale]}: ${BADGE[locale]}, ${LOCALE_NAMES[locale]}`}
-        className="inline-flex size-10 cursor-pointer items-center justify-center rounded-sm text-ink-strong transition-colors hover:text-white"
+        className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ink-strong transition-colors hover:text-white"
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="relative block size-6">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className="size-6 rtl:-scale-x-100">
+        <span className="relative block size-9">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" aria-hidden className="size-full rtl:-scale-x-100">
             <path d="M9.91 18.98A8.5 8.5 0 1 1 18.99 10.13" strokeLinecap="round" />
             <path d="M10.5 2A4.4 8.5 0 0 1 14.9 10.76" strokeLinecap="round" />
             <path d="M10.5 2A4.4 8.5 0 0 0 9.91 18.92" strokeLinecap="round" />
