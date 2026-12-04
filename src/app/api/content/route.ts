@@ -50,7 +50,7 @@ export async function PUT(request: Request) {
       return NextResponse.json({ success: false, error: "Not found" }, { status: 404 });
     }
     audit("content.update", `${key}@${locale}`);
-    revalidatePath(`/${locale}`);
+    revalidatePath(`/${locale}`, "layout");
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("[api] PUT /api/content", error);

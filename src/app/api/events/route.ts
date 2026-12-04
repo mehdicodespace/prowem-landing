@@ -45,7 +45,7 @@ export async function PUT(request: Request) {
     }
     audit("event.update", `#${id}`);
     for (const loc of LOCALES) {
-      revalidatePath(`/${loc}`);
+      revalidatePath(`/${loc}`, "layout");
     }
     return NextResponse.json({ success: true });
   } catch (error) {

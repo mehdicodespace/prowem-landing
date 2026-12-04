@@ -71,7 +71,7 @@ export default function LanguageSwitcher({ locale }: { locale: Locale }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={`${MENU_LABEL[locale]}: ${LOCALE_NAMES[locale]}`}
+        aria-label={`${MENU_LABEL[locale]}: ${BADGE[locale]}, ${LOCALE_NAMES[locale]}`}
         className="inline-flex size-10 cursor-pointer items-center justify-center rounded-sm text-ink-strong transition-colors hover:text-white"
         onClick={() => setOpen((value) => !value)}
       >

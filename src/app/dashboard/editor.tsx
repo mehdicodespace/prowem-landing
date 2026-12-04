@@ -157,14 +157,14 @@ export default function DashboardEditor({
               </p>
               <SelectMenu id="locale" label="Language" value={locale} options={LOCALES} disabled={saving !== null} onChange={load} />
             </div>
-            <Link href={`/${appliedLocale}`} className="inline-flex h-11 shrink-0 items-center rounded-full border border-white/70 bg-white px-5 text-sm font-bold text-on-accent transition hover:bg-white/85">
+            <Link href={`/${appliedLocale}`} prefetch={false} className="inline-flex h-11 shrink-0 items-center rounded-full border border-white/70 bg-white px-5 text-sm font-bold text-on-accent transition hover:bg-white/85">
               Back to site
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 px-4 py-6 sm:px-6 xl:flex-row xl:items-stretch">
+      <main id="content" className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 px-4 py-6 sm:px-6 xl:flex-row xl:items-stretch">
         <section className="flex w-full flex-col gap-3 xl:w-[38%] xl:shrink-0">
           <div className="flex min-h-10 items-end justify-between gap-3">
             <h2 className="font-display text-3xl uppercase text-white">Hero section</h2>

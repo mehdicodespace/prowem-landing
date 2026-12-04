@@ -34,10 +34,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       url: `/${locale}`,
-      locale: locale === "de" ? "de_DE" : locale === "ar" ? "ar" : "en_GB",
+      siteName: "Prowem",
+      type: "website",
+      locale: locale === "de" ? "de_DE" : locale === "ar" ? "ar_AR" : "en_GB",
     },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
+
+export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: PageProps) {
   const { locale: raw } = await params;

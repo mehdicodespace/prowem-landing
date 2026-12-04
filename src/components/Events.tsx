@@ -43,7 +43,7 @@ export default function Events({ locale, copy, events }: { locale: Locale; copy:
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  className={`cursor-pointer rounded-full px-1 py-2 text-center font-ui text-xs transition-colors duration-300 sm:px-4 sm:text-sm lg:shrink-0 ${selected ? "bg-brand font-bold text-white" : "font-medium text-white/80 hover:text-white"}`}
+                  className={`cursor-pointer rounded-full px-1 py-2 text-center font-ui text-xs transition-colors duration-300 sm:px-4 sm:text-sm lg:shrink-0 ${selected ? "bg-brand font-bold text-on-accent" : "font-medium text-white/80 hover:text-white"}`}
                   onClick={() => setFilter(item.id)}
                 >
                   {copy[item.key]}

@@ -86,8 +86,9 @@ export default function Services({ copy }: { copy: Copy }) {
                 <div className="relative z-[1] p-4 lg:hidden">
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={selected}
                     className="flex w-full items-center gap-3 text-start"
-                    aria-expanded={selected}
                     onClick={() => setActive(index)}
                   >
                     <span className="relative inline-flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-[28%] border-2 border-[color-mix(in_srgb,var(--service-accent)_20%,transparent)]">

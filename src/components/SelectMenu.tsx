@@ -110,7 +110,7 @@ export function SelectMenu({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={label}
+        aria-label={selected ? `${label}: ${selected.label}` : label}
         disabled={disabled}
         className="flex h-11 w-full items-center justify-between gap-3 rounded-xl border border-white/15 bg-black/30 px-3.5 text-start text-sm font-semibold text-ink outline-none transition hover:border-white/30 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-60"
         onClick={() => (open ? setOpen(false) : openMenu())}

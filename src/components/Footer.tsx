@@ -21,10 +21,10 @@ export default function Footer({ locale, copy }: { locale: Locale; copy: Copy })
           <Link href={`/${locale}`} className="self-start">
             <Image src="/brand/logos/prowem-footer.svg" alt="Prowem" width={217} height={40} className="h-10 w-auto" />
           </Link>
-          <p className="text-xs text-on-accent/55">{copy["footer.copyright"]}</p>
+          <p className="text-xs text-on-accent">{copy["footer.copyright"]}</p>
         </div>
         <nav aria-label={copy["footer.col.info"]}>
-          <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-on-accent/50">{copy["footer.col.info"]}</p>
+          <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-on-accent">{copy["footer.col.info"]}</p>
           <ul className="mt-4 space-y-2">
             {INFO.map((item) => (
               <li key={item.key}>
@@ -36,7 +36,7 @@ export default function Footer({ locale, copy }: { locale: Locale; copy: Copy })
           </ul>
         </nav>
         <div>
-          <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-on-accent/50">{copy["footer.col.contact"]}</p>
+          <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-on-accent">{copy["footer.col.contact"]}</p>
           <ul className="mt-4 space-y-2 text-sm font-medium text-on-accent">
             <li>
               <a href={`tel:${copy["footer.phone"].replace(/\s/g, "")}`} className="hover:text-black">
@@ -52,11 +52,11 @@ export default function Footer({ locale, copy }: { locale: Locale; copy: Copy })
         </div>
         <div className="flex flex-col justify-between gap-6">
           <div>
-            <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-on-accent/50">{copy["footer.col.find"]}</p>
+            <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-on-accent">{copy["footer.col.find"]}</p>
             <p className="mt-4 text-sm font-medium leading-6 text-on-accent">{copy["footer.address"]}</p>
             <p className="mt-2 text-sm text-on-accent/80">{copy["footer.hours"]}</p>
           </div>
-          <p className="text-xs text-on-accent/55 lg:text-end">{copy["footer.privacy"]}</p>
+          <p className="text-xs text-on-accent lg:text-end">{copy["footer.privacy"]}</p>
         </div>
       </div>
     </footer>
