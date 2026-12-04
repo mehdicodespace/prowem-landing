@@ -11,7 +11,9 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+# Next 16 defaults to Turbopack for `next build`; Turbopack needs native @next/swc
+# bindings, which are missing in this slim image — use Webpack for the image build only.
+RUN npm run build -- --webpack
 
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
