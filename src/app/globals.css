@@ -277,7 +277,8 @@ summary {
   }
 
   .hero-photo {
-    object-position: center 30%;
+    object-position: center top;
+    transform: translateY(2.5rem);
   }
 
   .hero-copy-scrim {

@@ -77,12 +77,12 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
       <div className="hero-copy-scrim pointer-events-none absolute inset-y-0 left-0" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-[140px] bg-gradient-to-t from-canvas to-transparent" aria-hidden />
 
-      <div className="relative mx-auto flex w-full max-w-[1520px] flex-col px-4 pb-28 pt-[76px] sm:px-6 md:pt-[108px] lg:min-h-[920px] lg:px-8 lg:pb-24">
-        <div className="hero-copy w-full max-w-[520px] pt-1 text-center md:pt-10 md:text-start lg:pt-16 xl:max-w-[560px]">
+      <div className="relative mx-auto flex w-full max-w-[1520px] flex-col px-4 pb-28 pt-[4.25rem] sm:px-6 md:pt-[108px] lg:min-h-[920px] lg:px-8 lg:pb-24">
+        <div className="hero-copy w-full max-w-[520px] text-center md:pt-10 md:text-start lg:pt-16 xl:max-w-[560px]">
           <h1 id="hero-title" className="font-display text-[2.35rem] uppercase leading-[0.88] text-white md:text-[clamp(2.7rem,5.4vw,5.25rem)] md:leading-[0.92]">
             <RichTitle value={copy["hero.title"]} />
           </h1>
-          <p className="mx-auto mt-3 max-w-[460px] text-[15px] font-light leading-5 text-white/90 md:hidden">{copy["hero.tagline"]}</p>
+          <p className="mx-auto mt-2 max-w-[460px] text-[15px] font-light leading-snug text-white/90 md:hidden">{copy["hero.tagline"]}</p>
           <p className="mt-5 hidden max-w-[460px] text-[17px] font-light leading-6 text-white/90 md:block">{copy["hero.subtitle"]}</p>
 
           <ul id="lifecycle" className="mt-8 hidden max-w-[440px] grid-cols-2 gap-x-3 gap-y-4 md:grid xl:flex xl:max-w-none xl:flex-nowrap xl:items-center">
@@ -106,8 +106,8 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
             })}
           </ul>
 
-          <div className="mt-4 flex flex-col items-center gap-8 sm:items-start md:mt-10 md:flex-row md:items-center">
-            <Link href={`/${locale}#cta`} className="inline-flex h-12 w-full max-w-md items-center justify-center gap-3 rounded-full bg-brand pe-5 ps-8 font-ui text-sm font-bold text-on-accent md:w-auto">
+          <div className="mt-2 flex flex-col items-center gap-8 sm:items-start md:mt-10 md:flex-row md:items-center">
+            <Link href={`/dashboard?lang=${locale}`} className="inline-flex h-12 w-full max-w-md items-center justify-center gap-3 rounded-full bg-brand pe-5 ps-8 font-ui text-sm font-bold text-on-accent md:w-auto">
               {copy["hero.cta_primary"]}
               <Image src="/brand/icons/arrow.svg" alt="" width={24} height={24} className="rtl:rotate-180" />
             </Link>

@@ -56,7 +56,7 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
 
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-50">
-      <div className="pointer-events-auto mx-auto flex h-[100px] w-full max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-auto mx-auto flex h-16 w-full max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6 md:h-[100px] lg:px-8">
         <div className="flex min-w-0 items-center">
           <Link href={`/${locale}`} className="min-w-0 shrink" aria-label={ui.home}>
             <Image src="/brand/logos/prowem.svg" alt="Prowem" width={217} height={40} priority className="h-8 w-auto max-w-[8.5rem] sm:max-w-none lg:h-10" />
