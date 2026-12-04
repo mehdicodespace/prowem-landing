@@ -218,7 +218,8 @@ summary {
 
 @media (min-width: 768px) {
   .hero-copy {
-    margin-left: 0;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
   }
 }
 
@@ -338,7 +339,27 @@ summary {
 
 @media (min-width: 768px) {
   .hero-photo {
-    object-position: 72% 22%;
+    object-position: 90% 18%;
+  }
+
+  .hero-copy-scrim {
+    width: min(100%, 640px);
+    background: linear-gradient(to right, rgba(9, 16, 23, 0.9) 0%, rgba(9, 16, 23, 0.7) 64%, transparent 100%);
+  }
+
+  [dir="rtl"] .hero-photo {
+    object-position: 10% 18%;
+  }
+
+  [dir="rtl"] .hero-copy-scrim {
+    left: auto;
+    right: 0;
+    background: linear-gradient(to left, rgba(9, 16, 23, 0.9) 0%, rgba(9, 16, 23, 0.7) 64%, transparent 100%);
+  }
+
+  [dir="rtl"] .hero-timer {
+    right: auto;
+    left: 4.25rem;
   }
 }
 
@@ -355,6 +376,21 @@ summary {
   .hero-timer {
     right: 5.5rem;
     bottom: 4.25rem;
+  }
+
+  [dir="rtl"] .hero-photo {
+    object-position: left 16%;
+  }
+
+  [dir="rtl"] .hero-copy-scrim {
+    left: auto;
+    right: 0;
+    background: linear-gradient(to left, rgba(9, 16, 23, 0.82) 0%, rgba(9, 16, 23, 0.62) 48%, rgba(9, 16, 23, 0.18) 78%, transparent 100%);
+  }
+
+  [dir="rtl"] .hero-timer {
+    right: auto;
+    left: 5.5rem;
   }
 }
 

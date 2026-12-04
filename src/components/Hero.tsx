@@ -36,7 +36,7 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
   const slide = SLIDES[shown];
 
   useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
+        const query = window.matchMedia("(max-width: 1279px)");
     const apply = () => setCompact(query.matches);
     apply();
     query.addEventListener("change", apply);
@@ -85,7 +85,7 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
           <p className="mx-auto mt-2 max-w-[460px] text-[15px] font-light leading-snug text-white/90 md:hidden">{copy["hero.tagline"]}</p>
           <p className="mt-5 hidden max-w-[460px] text-[17px] font-light leading-6 text-white/90 md:block">{copy["hero.subtitle"]}</p>
 
-          <ul id="lifecycle" className="mt-8 hidden max-w-[440px] grid-cols-2 gap-x-3 gap-y-4 md:grid xl:flex xl:max-w-none xl:flex-nowrap xl:items-center">
+          <ul id="lifecycle" className="mt-8 hidden max-w-[440px] gap-x-3 gap-y-4 xl:flex xl:max-w-none xl:flex-nowrap xl:items-center">
             {SLIDES.map((item, itemIndex) => {
               const active = itemIndex === index;
               return (
@@ -118,7 +118,7 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
         </div>
       </div>
 
-      <div className="hero-timer hidden md:block">
+      <div className="hero-timer hidden xl:block">
         <div className="flex items-center justify-end gap-1 text-white">
           <button type="button" className="hero-control" aria-label={controlLabel(locale, "prev")} onClick={() => go(index - 1)}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden className="rtl:rotate-180">
