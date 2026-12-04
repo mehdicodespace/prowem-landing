@@ -1,2 +1,8 @@
 node_modules
 .next
+data
+.git
+public/images
+npm-debug.log*
+*.md
+!README.md
