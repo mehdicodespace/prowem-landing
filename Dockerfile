@@ -1,12 +1,15 @@
-FROM node:22-bookworm-slim AS deps
+FROM hub.hamdocker.ir/library/node:22-bookworm-slim AS deps
 WORKDIR /app
 RUN apt-get update \
   && apt-get install -y --no-install-recommends python3 make g++ \
   && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
+ENV NPM_CONFIG_REGISTRY=https://repo.hmirror.ir/npm/
+ENV NPM_CONFIG_FETCH_TIMEOUT=600000
+ENV NPM_CONFIG_FETCH_RETRIES=5
 RUN npm ci
 
-FROM node:22-bookworm-slim AS build
+FROM hub.hamdocker.ir/library/node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
@@ -15,7 +18,7 @@ COPY . .
 # bindings, which are missing in this slim image — use Webpack for the image build only.
 RUN npm run build -- --webpack
 
-FROM node:22-bookworm-slim AS runner
+FROM hub.hamdocker.ir/library/node:22-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
