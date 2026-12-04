@@ -18,16 +18,27 @@ const MENU_LABEL: Record<Locale, string> = {
 
 export default function LanguageSwitcher({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
+  const [canHover, setCanHover] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
   const menuId = useId();
 
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const apply = () => setCanHover(query.matches);
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
   function openMenu() {
+    if (!canHover) return;
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     setOpen(true);
   }
 
   function closeMenuSoon() {
+    if (!canHover) return;
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => setOpen(false), 320);
   }

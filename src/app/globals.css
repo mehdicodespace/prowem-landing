@@ -348,7 +348,7 @@ summary {
   }
 
   [dir="rtl"] .hero-photo {
-    object-position: 10% 18%;
+    transform: scaleX(-1);
   }
 
   [dir="rtl"] .hero-copy-scrim {
@@ -376,10 +376,6 @@ summary {
   .hero-timer {
     right: 5.5rem;
     bottom: 4.25rem;
-  }
-
-  [dir="rtl"] .hero-photo {
-    object-position: left 16%;
   }
 
   [dir="rtl"] .hero-copy-scrim {

@@ -77,7 +77,7 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
       <div className="hero-copy-scrim pointer-events-none absolute inset-y-0 left-0" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-[140px] bg-gradient-to-t from-canvas to-transparent" aria-hidden />
 
-      <div className="relative mx-auto flex w-full max-w-[1520px] flex-col px-4 pb-28 pt-[4.25rem] sm:px-6 md:pt-[108px] lg:min-h-[920px] lg:px-8 lg:pb-24">
+      <div className="relative mx-auto flex w-full max-w-[1520px] flex-col px-4 pb-28 pt-[5.75rem] sm:px-6 md:pt-[108px] lg:min-h-[920px] lg:px-8 lg:pb-24">
         <div className="hero-copy w-full max-w-[520px] text-center md:pt-10 md:text-start lg:pt-16 xl:max-w-[560px]">
           <h1 id="hero-title" className="font-display text-[2.35rem] uppercase leading-[0.88] text-white md:text-[clamp(2.7rem,5.4vw,5.25rem)] md:leading-[0.92]">
             <RichTitle value={copy["hero.title"]} />
