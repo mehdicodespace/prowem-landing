@@ -1,54 +1,59 @@
 import { NextResponse } from "next/server";
-import { openDb } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { audit } from "@/lib/telemetry/audit";
+import { getDb } from "@/lib/db";
+import { getCopy } from "@/lib/content";
+import { isLocale } from "@/lib/locales";
+import { contentWriteSchema, localeSchema } from "@/lib/schemas";
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// GET /api/content?locale=en
 export async function GET(request: Request) {
-  const start = Date.now();
   const url = new URL(request.url);
-  const locale = url.searchParams.get("locale");
-  try {
-    // wait a bit so the db is ready (fixes random empty page)
-    await sleep(350);
-    const db = openDb();
-    const rows: any = db.prepare("SELECT * FROM translations").all();
-    db.close();
+  const parsed = localeSchema.safeParse(url.searchParams.get("locale"));
+  if (!parsed.success) {
+    return NextResponse.json({ success: false, error: "Invalid locale" }, { status: 400 });
+  }
 
-    const data: any = {};
-    for (let i = 0; i < rows.length; i++) {
-      if (!data[rows[i].locale]) {
-        data[rows[i].locale] = {};
-      }
-      data[rows[i].locale][rows[i].key] = rows[i].value;
-    }
-    console.log("[api] GET /api/content locale=" + locale + " " + (Date.now() - start) + "ms");
-    const response = NextResponse.json({ success: true, locale: locale, data: JSON.parse(JSON.stringify(data)) });
-    // remember the language of the visitor
-    response.headers.set("Set-Cookie", "prowem_lang=" + locale + "; Path=/; SameSite=None");
+  try {
+    const data = getCopy(parsed.data);
+    const response = NextResponse.json({ success: true, locale: parsed.data, data });
+    response.cookies.set("prowem_lang", parsed.data, { path: "/", sameSite: "lax", httpOnly: true });
     return response;
-  } catch (e) {
-    console.log("[api] GET /api/content error", e);
-    return NextResponse.json({ success: false, error: String(e) });
+  } catch (error) {
+    console.error("[api] GET /api/content", error);
+    return NextResponse.json({ success: false, error: "Could not load content" }, { status: 500 });
   }
 }
 
-// PUT /api/content   body: { key, locale, value }
 export async function PUT(request: Request) {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const db = openDb();
-    db.prepare(
-      "UPDATE translations SET value = '" + body.value + "' WHERE key = '" + body.key + "' AND locale = '" + body.locale + "'"
-    ).run();
-    db.close();
-    audit("content.update", body.key + "@" + body.locale);
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const parsed = contentWriteSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ success: false, error: "Invalid request" }, { status: 400 });
+  }
+
+  const { key, locale, value } = parsed.data;
+  if (!isLocale(locale)) {
+    return NextResponse.json({ success: false, error: "Invalid locale" }, { status: 400 });
+  }
+
+  try {
+    const result = getDb()
+      .prepare("UPDATE translations SET value = ? WHERE key = ? AND locale = ?")
+      .run(value, key, locale);
+    if (result.changes === 0) {
+      return NextResponse.json({ success: false, error: "Not found" }, { status: 404 });
+    }
+    audit("content.update", `${key}@${locale}`);
+    revalidatePath(`/${locale}`);
     return NextResponse.json({ success: true });
-  } catch (e) {
-    console.log("[api] PUT /api/content error", e);
-    return NextResponse.json({ success: false, error: String(e) });
+  } catch (error) {
+    console.error("[api] PUT /api/content", error);
+    return NextResponse.json({ success: false, error: "Could not save content" }, { status: 500 });
   }
 }

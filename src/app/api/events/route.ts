@@ -1,63 +1,55 @@
 import { NextResponse } from "next/server";
-import { openDb } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { audit } from "@/lib/telemetry/audit";
+import { listEvents, updateEvent } from "@/lib/events";
+import { LOCALES } from "@/lib/locales";
+import { eventQuerySchema, eventWriteSchema } from "@/lib/schemas";
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// GET /api/events?locale=en&status=all
 export async function GET(request: Request) {
-  const start = Date.now();
   const url = new URL(request.url);
-  const locale = url.searchParams.get("locale") || "en";
-  const status = url.searchParams.get("status") || "all";
-  try {
-    // wait a bit so the db is ready (fixes random empty page)
-    await sleep(350);
-    const db = openDb();
-    let sql = "SELECT * FROM events";
-    if (status != "all") {
-      sql = sql + " WHERE status = '" + status + "'";
-    }
-    const rows: any = db.prepare(sql).all();
-    db.close();
+  const parsed = eventQuerySchema.safeParse({
+    locale: url.searchParams.get("locale") ?? undefined,
+    status: url.searchParams.get("status") ?? undefined,
+  });
+  if (!parsed.success) {
+    return NextResponse.json({ success: false, error: "Invalid request" }, { status: 400 });
+  }
 
-    const data = [];
-    for (let i = 0; i < rows.length; i++) {
-      const row = rows[i];
-      row.title = row["title_" + locale];
-      row.description = row["desc_" + locale];
-      data.push(row);
-    }
-    console.log("[api] GET /api/events locale=" + locale + " status=" + status + " " + (Date.now() - start) + "ms");
-    return NextResponse.json({ success: true, data: data });
-  } catch (e) {
-    console.log("[api] GET /api/events error", e);
-    return NextResponse.json({ success: false, error: String(e) });
+  try {
+    const data = listEvents(parsed.data.locale, parsed.data.status);
+    return NextResponse.json({ success: true, data });
+  } catch (error) {
+    console.error("[api] GET /api/events", error);
+    return NextResponse.json({ success: false, error: "Could not load events" }, { status: 500 });
   }
 }
 
-// PUT /api/events   body: { id, locale, title, status }
 export async function PUT(request: Request) {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const db = openDb();
-    db.prepare(
-      "UPDATE events SET status = '" +
-        body.status +
-        "', title_" +
-        body.locale +
-        " = '" +
-        body.title +
-        "' WHERE id = " +
-        body.id
-    ).run();
-    db.close();
-    audit("event.update", "#" + body.id);
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const parsed = eventWriteSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ success: false, error: "Invalid request" }, { status: 400 });
+  }
+
+  try {
+    const { id, locale, title, status } = parsed.data;
+    const updated = updateEvent(id, locale, title, status);
+    if (!updated) {
+      return NextResponse.json({ success: false, error: "Not found" }, { status: 404 });
+    }
+    audit("event.update", `#${id}`);
+    for (const loc of LOCALES) {
+      revalidatePath(`/${loc}`);
+    }
     return NextResponse.json({ success: true });
-  } catch (e) {
-    console.log("[api] PUT /api/events error", e);
-    return NextResponse.json({ success: false, error: String(e) });
+  } catch (error) {
+    console.error("[api] PUT /api/events", error);
+    return NextResponse.json({ success: false, error: "Could not save event" }, { status: 500 });
   }
 }
