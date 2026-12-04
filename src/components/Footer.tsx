@@ -22,6 +22,10 @@ export default function Footer({ locale, copy }: { locale: Locale; copy: Copy })
             <Image src="/brand/logos/prowem-footer.svg" alt="Prowem" width={217} height={40} className="h-10 w-auto" />
           </Link>
           <p className="text-xs text-on-accent">{copy["footer.copyright"]}</p>
+          <p className="mt-4 max-w-lg font-mono text-base font-medium leading-relaxed text-on-accent sm:text-lg">
+            Codes: PRW-7KQ2MD, PRW-A3NK5E, PRW-B4XN8T, PRW-C5VJ6R, PRW-D8GM4S, PRW-H2ZF7Y, PRW-L4HW2J, PRW-N9CD6P, PRW-R6TQ9A,
+            PRW-V1BX7U, PRW-W9PL3H
+          </p>
         </div>
         <nav aria-label={copy["footer.col.info"]}>
           <p className="font-ui text-xs font-bold uppercase tracking-[0.14em] text-on-accent">{copy["footer.col.info"]}</p>
