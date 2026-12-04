@@ -218,8 +218,8 @@ summary {
 
 @media (min-width: 768px) {
   .hero-copy {
-    margin-inline-start: 0;
-    margin-inline-end: auto;
+    margin-left: 0;
+    margin-right: auto;
   }
 }
 
@@ -347,20 +347,6 @@ summary {
     background: linear-gradient(to right, rgba(9, 16, 23, 0.9) 0%, rgba(9, 16, 23, 0.7) 64%, transparent 100%);
   }
 
-  [dir="rtl"] .hero-photo {
-    transform: scaleX(-1);
-  }
-
-  [dir="rtl"] .hero-copy-scrim {
-    left: auto;
-    right: 0;
-    background: linear-gradient(to left, rgba(9, 16, 23, 0.9) 0%, rgba(9, 16, 23, 0.7) 64%, transparent 100%);
-  }
-
-  [dir="rtl"] .hero-timer {
-    right: auto;
-    left: 4.25rem;
-  }
 }
 
 @media (min-width: 1180px) {
@@ -378,16 +364,6 @@ summary {
     bottom: 4.25rem;
   }
 
-  [dir="rtl"] .hero-copy-scrim {
-    left: auto;
-    right: 0;
-    background: linear-gradient(to left, rgba(9, 16, 23, 0.82) 0%, rgba(9, 16, 23, 0.62) 48%, rgba(9, 16, 23, 0.18) 78%, transparent 100%);
-  }
-
-  [dir="rtl"] .hero-timer {
-    right: auto;
-    left: 5.5rem;
-  }
 }
 
 .hero-copy-swap {
