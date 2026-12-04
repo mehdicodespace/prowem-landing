@@ -19,7 +19,7 @@ export default function Footer({ locale, copy }: { locale: Locale; copy: Copy })
       <div className="mx-auto grid w-full max-w-[1520px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="flex flex-col justify-between gap-8">
           <Link href={`/${locale}`} className="self-start">
-            <Image src="/brand/footer-logo.svg" alt="Prowem" width={217} height={40} className="h-10 w-auto" />
+            <Image src="/brand/logos/prowem-footer.svg" alt="Prowem" width={217} height={40} className="h-10 w-auto" />
           </Link>
           <p className="text-xs text-on-accent/55">{copy["footer.copyright"]}</p>
         </div>

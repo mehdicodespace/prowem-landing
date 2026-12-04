@@ -4,10 +4,10 @@ import { tag } from "./telemetry/tag";
 import { LOCALES } from "./locales";
 
 const EVENT_IMAGES: Record<string, string> = {
-  "winter-cup-2026": "/brand/event-1.webp",
-  "international-u17": "/brand/event-2.webp",
-  "kleinfeld-wm-2026": "/brand/event-3.webp",
-  "socca-finals": "/brand/event-4.webp",
+  "winter-cup-2026": "/brand/events/winter-cup.webp",
+  "international-u17": "/brand/events/international-u17.webp",
+  "kleinfeld-wm-2026": "/brand/events/kleinfeld.webp",
+  "socca-finals": "/brand/events/socca-finals.webp",
 };
 
 function withExtra(key: string, locale: string, value: string) {

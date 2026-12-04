@@ -59,7 +59,7 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
       <div className="pointer-events-auto mx-auto flex h-[100px] w-full max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center">
           <Link href={`/${locale}`} className="min-w-0 shrink" aria-label={ui.home}>
-            <Image src="/brand/logo.svg" alt="Prowem" width={217} height={40} priority className="h-8 w-auto max-w-[8.5rem] sm:max-w-none lg:h-10" />
+            <Image src="/brand/logos/prowem.svg" alt="Prowem" width={217} height={40} priority className="h-8 w-auto max-w-[8.5rem] sm:max-w-none lg:h-10" />
           </Link>
           <nav aria-label={ui.primary} className="ms-[clamp(1.5rem,5vw,4.5rem)] hidden min-[1180px]:block">
             <ul className="flex items-center gap-8">{links}</ul>
@@ -96,7 +96,7 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
           <button type="button" className="menu-overlay absolute inset-0 bg-black/70" aria-label={ui.close} onClick={() => setOpen(false)} />
           <nav id={menuId} className="menu-panel absolute inset-y-0 start-0 flex w-[min(86vw,22rem)] flex-col bg-[#101923] px-6 pb-8 pt-6 shadow-[8px_0_40px_rgba(0,0,0,0.45)]">
             <div className="mb-6 flex items-center justify-between">
-              <Image src="/brand/logo.svg" alt="" width={140} height={26} className="h-7 w-auto" />
+              <Image src="/brand/logos/prowem.svg" alt="" width={140} height={26} className="h-7 w-auto" />
               <button type="button" className="inline-flex size-10 items-center justify-center text-white" onClick={() => setOpen(false)}>
                 <span className="sr-only">{ui.close}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>

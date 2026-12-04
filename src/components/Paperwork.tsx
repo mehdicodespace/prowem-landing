@@ -4,7 +4,7 @@ import type { Copy } from "@/lib/content";
 export default function Paperwork({ copy }: { copy: Copy }) {
   return (
     <section id="paperwork" aria-labelledby="paperwork-title" className="relative overflow-hidden bg-canvas py-16 sm:py-24">
-      <Image src="/brand/paper-bg.webp" alt="" fill sizes="100vw" quality={85} className="object-cover" />
+      <Image src="/brand/sections/paperwork.webp" alt="" fill sizes="100vw" quality={85} className="object-cover" />
       <div className="absolute inset-0 bg-canvas/45" />
       <div className="relative mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         <h2 id="paperwork-title" className="text-center font-display text-[clamp(2.6rem,6vw,4.8rem)] uppercase leading-[0.95] tracking-wide">
@@ -15,7 +15,7 @@ export default function Paperwork({ copy }: { copy: Copy }) {
         <div className="mt-10 grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6">
           <figure className="relative overflow-hidden rounded-[22px] border border-white/15">
             <Image
-              src="/brand/paper-without.webp"
+              src="/brand/sections/paperwork-without.webp"
               alt={copy["paperwork.without"]}
               width={1448}
               height={1086}
@@ -34,7 +34,7 @@ export default function Paperwork({ copy }: { copy: Copy }) {
           </div>
           <figure className="relative overflow-hidden rounded-[22px] border-2 border-brand/70 shadow-[0_0_40px_rgba(255,98,73,0.25)]">
             <Image
-              src="/brand/paper-with.webp"
+              src="/brand/sections/paperwork-with.webp"
               alt={copy["paperwork.with"]}
               width={1536}
               height={1024}

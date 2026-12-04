@@ -9,10 +9,10 @@ import { useDwellProgress } from "@/hooks/useDwellProgress";
 import { MaskIcon, RichTitle } from "./ui";
 
 const SLIDES = [
-  { desktop: "/brand/hero-bg.webp", mobile: "/brand/hero-bg-sm.webp", accent: "#ff6249", icon: "cup", feature: "hero.feature.1" },
-  { desktop: "/brand/hero-live.webp", mobile: "/brand/hero-live.webp", accent: "#3ddc84", icon: "video", feature: "hero.feature.2" },
-  { desktop: "/brand/hero-social.webp", mobile: "/brand/hero-social.webp", accent: "#b06bff", icon: "mobile", feature: "hero.feature.3" },
-  { desktop: "/brand/hero-digital.webp", mobile: "/brand/hero-digital.webp", accent: "#3b9bff", icon: "club", feature: "hero.feature.4" },
+  { desktop: "/brand/hero/management.webp", mobile: "/brand/hero/management-mobile.webp", accent: "#ff6249", icon: "cup", feature: "hero.feature.1" },
+  { desktop: "/brand/hero/streaming.webp", mobile: "/brand/hero/streaming.webp", accent: "#3ddc84", icon: "video", feature: "hero.feature.2" },
+  { desktop: "/brand/hero/social.webp", mobile: "/brand/hero/social.webp", accent: "#b06bff", icon: "mobile", feature: "hero.feature.3" },
+  { desktop: "/brand/hero/digital.webp", mobile: "/brand/hero/digital.webp", accent: "#3b9bff", icon: "club", feature: "hero.feature.4" },
 ] as const;
 
 const DWELL_MS = 7000;
@@ -58,8 +58,8 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
       aria-labelledby="hero-title"
       style={{ "--hero-accent": slide.accent, transition: "--hero-accent 280ms ease" } as CSSProperties}
     >
-      <link rel="preload" as="image" href="/brand/hero-bg-sm.webp" fetchPriority="high" media="(max-width: 767px)" />
-      <link rel="preload" as="image" href="/brand/hero-bg.webp" fetchPriority="high" media="(min-width: 768px)" />
+      <link rel="preload" as="image" href="/brand/hero/management-mobile.webp" fetchPriority="high" media="(max-width: 767px)" />
+      <link rel="preload" as="image" href="/brand/hero/management.webp" fetchPriority="high" media="(min-width: 768px)" />
       {SLIDES.map((item, itemIndex) => (
         <picture key={item.desktop} className={`hero-frame transition-opacity duration-700 ease-out ${itemIndex === shown ? "opacity-100" : "pointer-events-none opacity-0"} ${compact && itemIndex > 0 ? "hidden" : ""}`}>
           <source media="(min-width: 768px)" srcSet={item.desktop} />
@@ -109,7 +109,7 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
           <div className="mt-4 flex flex-col items-center gap-8 sm:items-start md:mt-10 md:flex-row md:items-center">
             <Link href={`/${locale}#cta`} className="inline-flex h-12 w-full max-w-md items-center justify-center gap-3 rounded-full bg-brand pe-5 ps-8 font-ui text-sm font-bold text-on-accent md:w-auto">
               {copy["hero.cta_primary"]}
-              <Image src="/brand/icon-arrow.svg" alt="" width={24} height={24} className="rtl:rotate-180" />
+              <Image src="/brand/icons/arrow.svg" alt="" width={24} height={24} className="rtl:rotate-180" />
             </Link>
             <Link href={`/${locale}#organized`} className="hidden border-b border-white/80 pb-0.5 font-ui text-sm font-semibold text-white md:inline">
               {copy["hero.cta_secondary"]}

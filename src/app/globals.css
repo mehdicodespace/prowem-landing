@@ -67,23 +67,23 @@ summary {
 }
 
 .icon-mask-cup {
-  -webkit-mask-image: url("/brand/icon-cup.svg");
-  mask-image: url("/brand/icon-cup.svg");
+  -webkit-mask-image: url("/brand/icons/cup.svg");
+  mask-image: url("/brand/icons/cup.svg");
 }
 
 .icon-mask-video {
-  -webkit-mask-image: url("/brand/icon-video.svg");
-  mask-image: url("/brand/icon-video.svg");
+  -webkit-mask-image: url("/brand/icons/video.svg");
+  mask-image: url("/brand/icons/video.svg");
 }
 
 .icon-mask-mobile {
-  -webkit-mask-image: url("/brand/icon-mobile.svg");
-  mask-image: url("/brand/icon-mobile.svg");
+  -webkit-mask-image: url("/brand/icons/mobile.svg");
+  mask-image: url("/brand/icons/mobile.svg");
 }
 
 .icon-mask-club {
-  -webkit-mask-image: url("/brand/icon-club.svg");
-  mask-image: url("/brand/icon-club.svg");
+  -webkit-mask-image: url("/brand/icons/club.svg");
+  mask-image: url("/brand/icons/club.svg");
 }
 
 @property --service-glow-w {
@@ -401,7 +401,7 @@ summary {
 
 .faq-grid-bg {
   background-color: #091017;
-  background-image: url("/brand/faq-grid.png");
+  background-image: url("/brand/decor/faq-grid.png");
   background-repeat: repeat;
   background-position: center;
 }

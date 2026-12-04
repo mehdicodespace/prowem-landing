@@ -5,7 +5,7 @@ function Marks() {
   return (
     <span aria-hidden className="relative hidden h-9 w-[132px] shrink-0 sm:inline-block">
       <Image
-        src="/brand/mark-organized.svg"
+        src="/brand/decor/organized-mark.svg"
         alt=""
         width={36}
         height={132}
@@ -19,7 +19,7 @@ export default function Organized({ copy }: { copy: Copy }) {
   return (
     <section id="organized" aria-labelledby="organized-title" className="relative overflow-hidden bg-canvas">
       <div className="pointer-events-none absolute inset-0">
-        <Image src="/brand/organized.webp" alt="" fill sizes="100vw" quality={85} className="object-cover object-[center_16%]" />
+        <Image src="/brand/sections/organized.webp" alt="" fill sizes="100vw" quality={85} className="object-cover object-[center_16%]" />
         <div className="organized-sky" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas to-transparent" />
         <div className="absolute inset-y-0 start-0 w-1/4 bg-gradient-to-r from-canvas/45 to-transparent rtl:bg-gradient-to-l" />
@@ -38,7 +38,7 @@ export default function Organized({ copy }: { copy: Copy }) {
           <div className="mx-auto grid max-w-[1162px] gap-4 lg:grid-cols-2 lg:gap-8">
             <article className="flex items-center gap-3 rounded-[28px] border border-white/20 bg-black/35 p-4 backdrop-blur-sm sm:gap-4 sm:p-6 lg:border-brand lg:bg-black/25">
               <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full border border-brand/80 sm:size-[88px]">
-                <Image src="/brand/icon-ops.svg" alt="" width={53} height={37} className="h-6 w-8 sm:h-[37px] sm:w-[53px]" />
+                <Image src="/brand/icons/operations.svg" alt="" width={53} height={37} className="h-6 w-8 sm:h-[37px] sm:w-[53px]" />
               </span>
               <div>
               <h3 className="font-ui text-base font-extrabold uppercase leading-none tracking-wide text-white sm:text-[22px]">{copy["organized.ops.title"]}</h3>
@@ -47,7 +47,7 @@ export default function Organized({ copy }: { copy: Copy }) {
             </article>
             <article className="flex items-center gap-3 rounded-[28px] border border-white/20 bg-black/35 p-4 backdrop-blur-sm sm:gap-4 sm:p-6 lg:border-brand lg:bg-black/25">
               <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full border border-brand/80 sm:size-[88px]">
-                <Image src="/brand/icon-tech.svg" alt="" width={52} height={52} className="size-8 sm:size-[52px]" />
+                <Image src="/brand/icons/technology.svg" alt="" width={52} height={52} className="size-8 sm:size-[52px]" />
               </span>
               <div>
               <h3 className="font-ui text-base font-extrabold uppercase leading-none tracking-wide text-white sm:text-[22px]">{copy["organized.tech.title"]}</h3>
@@ -58,7 +58,7 @@ export default function Organized({ copy }: { copy: Copy }) {
           <div className="mt-auto pt-16 text-center lg:mt-6 lg:pt-0">
             <a href="mailto:hello@prowem.test" className="inline-flex h-12 items-center gap-3 rounded-full bg-brand px-8 font-ui text-sm font-bold text-on-accent">
               {copy["organized.cta"]}
-              <Image src="/brand/icon-arrow.svg" alt="" width={24} height={24} className="rtl:rotate-180" />
+              <Image src="/brand/icons/arrow.svg" alt="" width={24} height={24} className="rtl:rotate-180" />
             </a>
           </div>
         </div>

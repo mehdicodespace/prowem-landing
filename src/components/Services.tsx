@@ -49,7 +49,7 @@ export default function Services({ copy }: { copy: Copy }) {
       <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         <div className="relative mx-auto w-full max-w-[828px] overflow-hidden">
           <Image
-            src="/brand/services-splash.svg"
+            src="/brand/decor/services-splash.svg"
             alt=""
             width={849}
             height={569}

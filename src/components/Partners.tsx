@@ -2,10 +2,10 @@ import Image from "next/image";
 import type { Copy } from "@/lib/content";
 
 const PARTNERS = [
-  { src: "/brand/partner-winter.svg", name: "Winter Cup", width: 172, height: 84 },
-  { src: "/brand/partner-socca.svg", name: "Socca Austria", width: 205, height: 103 },
-  { src: "/brand/logo-footbao.svg", name: "Footbao", width: 292, height: 48 },
-  { src: "/brand/partner-summer.svg", name: "Summer Cup", width: 176, height: 84 },
+  { src: "/brand/partners/winter-cup.svg", name: "Winter Cup", width: 172, height: 84 },
+  { src: "/brand/partners/socca.svg", name: "Socca Austria", width: 205, height: 103 },
+  { src: "/brand/partners/footbao.svg", name: "Footbao", width: 292, height: 48 },
+  { src: "/brand/partners/summer-cup.svg", name: "Summer Cup", width: 176, height: 84 },
 ] as const;
 
 export default function Partners({ copy }: { copy: Copy }) {

@@ -59,7 +59,7 @@ export function EventsSectionHeading({
   return (
     <div className="flex items-start justify-center gap-4 sm:gap-8">
       <Image
-        src="/brand/events-chevrons.svg"
+        src="/brand/decor/events-chevrons.svg"
         alt=""
         width={204}
         height={60}
@@ -74,7 +74,7 @@ export function EventsSectionHeading({
         <span className="block text-brand">{line2}</span>
       </h2>
       <Image
-        src="/brand/events-slashes.svg"
+        src="/brand/decor/events-slashes.svg"
         alt=""
         width={236}
         height={60}

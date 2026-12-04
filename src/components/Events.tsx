@@ -78,17 +78,17 @@ export default function Events({ locale, copy, events }: { locale: Locale; copy:
                       <p className="mt-2 line-clamp-2 min-h-12 text-base leading-6 text-ink">{event.description}</p>
                       <ul className="mt-5 grid grid-cols-3 gap-2 text-center text-xs text-white">
                         <li>
-                          <Image src="/brand/icon-teams.svg" alt="" width={20} height={20} className="mx-auto" />
+                          <Image src="/brand/icons/teams.svg" alt="" width={20} height={20} className="mx-auto" />
                           <p className="mt-1">
                             {event.teams} {copy["events.teams"]}
                           </p>
                         </li>
                         <li>
-                          <Image src="/brand/icon-location.svg" alt="" width={20} height={20} className="mx-auto" />
+                          <Image src="/brand/icons/location.svg" alt="" width={20} height={20} className="mx-auto" />
                           <p className="mt-1">{event.location}</p>
                         </li>
                         <li>
-                          <Image src="/brand/icon-calendar.svg" alt="" width={20} height={20} className="mx-auto" />
+                          <Image src="/brand/icons/calendar.svg" alt="" width={20} height={20} className="mx-auto" />
                           <p className="mt-1">
                             <time dateTime={event.startDate}>{formatEventDate(event.startDate, locale)}</time>
                           </p>

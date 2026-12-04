@@ -7,7 +7,7 @@ export default function Cta({ locale, copy }: { locale: Locale; copy: Copy }) {
   return (
     <section id="cta" aria-labelledby="cta-title" className="relative overflow-hidden bg-canvas py-24 sm:py-32">
       <div className="pointer-events-none absolute inset-0">
-        <Image src="/brand/cta.webp" alt="" fill sizes="100vw" quality={85} className="object-cover object-center" />
+        <Image src="/brand/sections/cta.webp" alt="" fill sizes="100vw" quality={85} className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-b from-canvas/70 via-canvas/35 to-canvas/75" />
       </div>
       <div className="relative mx-auto w-full max-w-[780px] px-4 text-center sm:px-6">
