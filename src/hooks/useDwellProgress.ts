@@ -7,6 +7,8 @@ export function useDwellProgress(activeKey: number, paused: boolean, dwellMs: nu
   const elapsedRef = useRef(0);
   const lastRef = useRef<number | null>(null);
   const keyRef = useRef(activeKey);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
 
   useEffect(() => {
     if (keyRef.current === activeKey) return;
@@ -25,7 +27,7 @@ export function useDwellProgress(activeKey: number, paused: boolean, dwellMs: nu
     }
     let frame = 0;
     const tick = (now: number) => {
-      if (lastRef.current !== null && !paused) {
+      if (lastRef.current !== null && !pausedRef.current) {
         elapsedRef.current += now - lastRef.current;
       }
       lastRef.current = now;
@@ -41,7 +43,7 @@ export function useDwellProgress(activeKey: number, paused: boolean, dwellMs: nu
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [activeKey, paused, dwellMs]);
+  }, [activeKey, dwellMs]);
 
   return progress;
 }

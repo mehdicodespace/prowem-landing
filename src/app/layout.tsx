@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { headers } from "next/headers";
-import { Bebas_Neue, Changa, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Ubuntu } from "next/font/google";
+import { Barlow_Condensed, Bebas_Neue, Changa, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Ubuntu } from "next/font/google";
 import "./globals.css";
 import SystemLayer from "@/components/system/SystemLayer";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas" });
+const condensed = Barlow_Condensed({ weight: ["600", "700"], style: ["italic"], subsets: ["latin"], variable: "--font-condensed" });
 const ubuntu = Ubuntu({ weight: ["300", "400", "500", "700"], subsets: ["latin"], variable: "--font-ubuntu" });
 const jakarta = Plus_Jakarta_Sans({ weight: ["600", "700", "800"], subsets: ["latin"], variable: "--font-jakarta" });
 const changa = Changa({ weight: ["600", "700"], subsets: ["arabic", "latin"], variable: "--font-arabic-display" });
@@ -32,7 +33,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={lang}
       dir={dir}
-      className={`${bebas.variable} ${ubuntu.variable} ${jakarta.variable} ${changa.variable} ${plexArabic.variable}`}
+      className={`${bebas.variable} ${condensed.variable} ${ubuntu.variable} ${jakarta.variable} ${changa.variable} ${plexArabic.variable}`}
     >
       <body>
         <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-accent">

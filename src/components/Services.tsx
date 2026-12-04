@@ -56,7 +56,7 @@ export default function Services({ copy }: { copy: Copy }) {
             aria-hidden
             className="pointer-events-none absolute -left-5 -top-[130px] hidden h-[569px] w-[849px] max-w-none lg:block"
           />
-          <h2 id="services-title" className="relative text-center font-display text-[clamp(2.75rem,5vw,5rem)] uppercase italic leading-[1.1] text-ink-strong">
+          <h2 id="services-title" className="services-title relative text-center uppercase text-ink-strong">
             <span className="block">{copy["services.title1"]}</span>
             <span className="block text-brand">{copy["services.title2"]}</span>
           </h2>
