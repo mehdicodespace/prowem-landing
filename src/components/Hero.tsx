@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import type { Copy } from "@/lib/content";
 import type { Locale } from "@/lib/locales";
 import { useDwellProgress } from "@/hooks/useDwellProgress";
@@ -16,6 +16,11 @@ const SLIDES = [
 ] as const;
 
 const DWELL_MS = 7000;
+const SLIDE_KEY = "prowem-hero-slide";
+
+function persistSlide(index: number) {
+  window.sessionStorage.setItem(SLIDE_KEY, String(index));
+}
 
 function splitLabel(value: string) {
   const index = value.indexOf(" ");
@@ -35,8 +40,13 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
   const shown = compact ? 0 : index;
   const slide = SLIDES[shown];
 
+  useLayoutEffect(() => {
+    const stored = Number(window.sessionStorage.getItem(SLIDE_KEY));
+    if (stored >= 0 && stored < SLIDES.length) setIndex(stored);
+  }, []);
+
   useEffect(() => {
-        const query = window.matchMedia("(max-width: 1279px)");
+    const query = window.matchMedia("(max-width: 1279px)");
     const apply = () => setCompact(query.matches);
     apply();
     query.addEventListener("change", apply);
@@ -44,12 +54,18 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
   }, []);
 
   const advance = useCallback(() => {
-    setIndex((value) => (value + 1) % SLIDES.length);
+    setIndex((value) => {
+      const next = (value + 1) % SLIDES.length;
+      persistSlide(next);
+      return next;
+    });
   }, []);
   const progress = useDwellProgress(index, compact, DWELL_MS, advance);
 
   const go = (next: number) => {
-    setIndex((next + SLIDES.length) % SLIDES.length);
+    const value = (next + SLIDES.length) % SLIDES.length;
+    persistSlide(value);
+    setIndex(value);
   };
 
   return (
@@ -85,15 +101,15 @@ export default function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
           <p className="mx-auto mt-2 max-w-[460px] text-[15px] font-light leading-snug text-white/90 md:hidden">{copy["hero.tagline"]}</p>
           <p className="mt-5 hidden max-w-[460px] text-[17px] font-light leading-6 text-white/90 md:block">{copy["hero.subtitle"]}</p>
 
-          <ul id="lifecycle" className="mt-8 hidden max-w-[440px] gap-x-3 gap-y-4 xl:flex xl:max-w-none xl:flex-nowrap xl:items-center">
+          <ul id="lifecycle" className="hero-features">
             {SLIDES.map((item, itemIndex) => {
               const active = itemIndex === index;
               return (
-                <li key={item.feature} className="flex min-w-0 items-center">
-                  {itemIndex > 0 ? <span aria-hidden className="mx-3 hidden h-11 w-px bg-white/25 xl:block" /> : null}
-                  <button type="button" className="flex min-w-0 items-center gap-2.5 text-start" aria-current={active ? "true" : undefined} onClick={() => go(itemIndex)}>
-                    <MaskIcon name={item.icon} className="size-10 shrink-0 transition-colors duration-300 ease-out" colorClass="text-[var(--hero-accent)]" />
-                    <span className={`font-ui text-[15px] leading-tight transition-colors duration-300 ease-out ${active ? "font-extrabold text-white" : "font-semibold text-[#c5ccd3]"}`}>
+                <li key={item.feature} className="flex shrink-0 items-center">
+                  {itemIndex > 0 ? <span aria-hidden className="mx-2 hidden h-8 w-px shrink-0 bg-white/25 xl:block" /> : null}
+                  <button type="button" className="flex items-center gap-2 text-start" aria-current={active ? "true" : undefined} onClick={() => go(itemIndex)}>
+                    <MaskIcon name={item.icon} className="size-8 shrink-0 transition-colors duration-300 ease-out" colorClass="text-[var(--hero-accent)]" />
+                    <span className={`font-ui text-[13px] leading-tight transition-colors duration-300 ease-out ${active ? "font-extrabold text-white" : "font-semibold text-[#c5ccd3]"}`}>
                       {splitLabel(copy[item.feature]).map((line) => (
                         <span key={line} className="block">
                           {line}

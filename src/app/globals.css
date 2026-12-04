@@ -28,6 +28,10 @@
   letter-spacing: 0;
 }
 
+[dir="rtl"] :is(h1, h2).font-display {
+  zoom: 0.86;
+}
+
 html {
   background: #091017;
   color: #e4e4e4;
@@ -214,6 +218,24 @@ summary {
 .hero-copy {
   margin-right: auto;
   margin-left: auto;
+}
+
+.hero-features {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .hero-features {
+    display: flex;
+    width: max-content;
+    max-width: min(960px, calc(100vw - 4rem));
+    margin-top: 2rem;
+    margin-left: 0;
+    margin-right: auto;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.75rem;
+  }
 }
 
 @media (min-width: 768px) {

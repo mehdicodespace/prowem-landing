@@ -99,6 +99,7 @@ export default function LanguageSwitcher({ locale }: { locale: Locale }) {
                 <li key={item} role="none">
                   <Link
                     href={`/${item}`}
+                    scroll={false}
                     hrefLang={item}
                     lang={item}
                     role="menuitem"
