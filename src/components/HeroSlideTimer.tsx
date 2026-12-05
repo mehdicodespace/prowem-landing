@@ -29,7 +29,7 @@ export default function HeroSlideTimer({
   const progress = useDwellProgress(index, false, dwellMs, onAdvance);
 
   return (
-    <div dir="ltr" className="hero-timer pointer-events-auto hidden xl:block">
+    <div dir="ltr" className="hero-timer pointer-events-auto hidden min-[1280px]:flex">
       <div className="hero-timer-row">
         <button type="button" className="hero-control" aria-label={controlLabel(locale, "prev")} onClick={() => onGo(index - 1)}>
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden>

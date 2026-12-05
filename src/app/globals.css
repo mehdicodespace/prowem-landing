@@ -289,7 +289,6 @@ summary {
   right: 10.5rem;
   bottom: 6.75rem;
   z-index: 30;
-  display: flex;
   width: 15.25rem;
   flex-direction: column;
   align-items: stretch;
