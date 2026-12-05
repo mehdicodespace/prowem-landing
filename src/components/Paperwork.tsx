@@ -4,7 +4,7 @@ import type { Copy } from "@/lib/content";
 export default function Paperwork({ copy }: { copy: Copy }) {
   return (
     <section id="paperwork" aria-labelledby="paperwork-title" className="relative overflow-hidden bg-canvas py-16 sm:py-24">
-      <Image src="/brand/sections/paperwork.webp" alt="" fill sizes="100vw" quality={85} className="object-cover" />
+      <Image src="/brand/sections/paperwork.webp" alt="" fill sizes="100vw" unoptimized className="object-cover" />
       <div className="absolute inset-0 bg-canvas/45" />
       <div className="relative mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         <h2 id="paperwork-title" className="text-center font-display text-[clamp(2.6rem,6vw,4.8rem)] uppercase leading-[0.95] tracking-wide">
@@ -19,7 +19,7 @@ export default function Paperwork({ copy }: { copy: Copy }) {
               alt={copy["paperwork.without"]}
               width={1448}
               height={1086}
-              quality={85}
+              unoptimized
               sizes="(min-width: 1024px) 42vw, 100vw"
               className="aspect-[3/2] w-full object-cover"
             />
@@ -38,7 +38,7 @@ export default function Paperwork({ copy }: { copy: Copy }) {
               alt={copy["paperwork.with"]}
               width={1536}
               height={1024}
-              quality={85}
+              unoptimized
               sizes="(min-width: 1024px) 42vw, 100vw"
               className="aspect-[3/2] w-full object-cover"
             />

@@ -26,8 +26,16 @@ const UI = {
 export default function Header({ locale, copy }: { locale: Locale; copy: Copy }) {
   const [open, setOpen] = useState(false);
   const [desktopNav, setDesktopNav] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
   const ui = UI[locale];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const query = window.matchMedia("(min-width: 1180px)");
@@ -68,7 +76,7 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
   ));
 
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-50">
+    <header className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${scrolled ? "bg-[#091017]/90 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md" : ""}`}>
       <div className="pointer-events-auto mx-auto flex h-16 w-full max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6 md:h-[100px] lg:px-8">
         <div className="flex min-w-0 items-center">
           <Link href={`/${locale}`} className="min-w-0 shrink" aria-label={ui.home}>
