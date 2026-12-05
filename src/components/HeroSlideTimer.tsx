@@ -29,10 +29,10 @@ export default function HeroSlideTimer({
   const progress = useDwellProgress(index, false, dwellMs, onAdvance);
 
   return (
-    <div className="hero-timer pointer-events-auto hidden xl:block">
+    <div dir="ltr" className="hero-timer pointer-events-auto hidden xl:block">
       <div className="hero-timer-row">
         <button type="button" className="hero-control" aria-label={controlLabel(locale, "prev")} onClick={() => onGo(index - 1)}>
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden className="rtl:rotate-180">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path d="M14.75 7 10 12l4.75 5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
@@ -44,7 +44,7 @@ export default function HeroSlideTimer({
           <span className="font-ui text-[17px] font-semibold text-white/85">{String(slideCount).padStart(2, "0")}</span>
         </span>
         <button type="button" className="hero-control" aria-label={controlLabel(locale, "next")} onClick={() => onGo(index + 1)}>
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden className="rtl:rotate-180">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path d="M9.25 7 14 12l-4.75 5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
