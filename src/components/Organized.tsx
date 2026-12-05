@@ -19,7 +19,7 @@ export default function Organized({ copy }: { copy: Copy }) {
   return (
     <section id="organized" aria-labelledby="organized-title" className="relative overflow-hidden bg-canvas">
       <div className="pointer-events-none absolute inset-0">
-        <Image src="/brand/sections/organized.webp" alt="" fill sizes="100vw" quality={85} className="object-cover object-[center_16%]" />
+        <Image src="/brand/sections/organized.webp" alt="" fill sizes="100vw" unoptimized className="object-cover object-[center_16%]" />
         <div className="organized-sky" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas to-transparent" />
         <div className="absolute inset-y-0 start-0 w-1/4 bg-gradient-to-r from-canvas/45 to-transparent rtl:bg-gradient-to-l" />

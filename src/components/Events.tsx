@@ -68,7 +68,7 @@ export default function Events({ locale, copy, events }: { locale: Locale; copy:
                 <li key={event.id} className="w-[min(85vw,340px)] shrink-0 snap-start lg:w-auto">
                   <article className="flex h-full flex-col overflow-hidden rounded-[22px] border border-white/10 bg-[#12161c]">
                     <div className="relative aspect-[366/265]">
-                      <Image src={event.image} alt="" fill sizes="(min-width: 1024px) 22vw, 85vw" quality={85} className="object-cover" />
+                      <Image src={event.image} alt="" fill sizes="(min-width: 1024px) 22vw, 85vw" unoptimized className="object-cover" />
                       <p className={`absolute start-4 top-4 inline-flex items-center justify-center rounded-full border px-5 py-2 font-body text-xs uppercase tracking-[-0.24px] ${STATUS_CLASS[event.status]}`}>
                         {copy[`events.filter.${event.status}`]}
                       </p>

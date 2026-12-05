@@ -108,7 +108,7 @@ export default function Services({ copy }: { copy: Copy }) {
                   {selected ? (
                     <>
                       <p className="mt-3 text-sm font-light leading-6 text-ink">{copy[item.text]}</p>
-                      <Image src={SERVICE_IMAGES[index]} alt="" width={518} height={363} className="mt-4 block h-auto w-full rounded-xl border border-white/15" />
+                      <Image src={SERVICE_IMAGES[index]} alt="" width={518} height={363} unoptimized className="mt-4 block h-auto w-full rounded-xl border border-white/15" />
                     </>
                   ) : null}
                 </div>
@@ -148,6 +148,7 @@ export default function Services({ copy }: { copy: Copy }) {
                           alt=""
                           width={518}
                           height={363}
+                          unoptimized
                           className="block h-auto w-full"
                         />
                       </div>

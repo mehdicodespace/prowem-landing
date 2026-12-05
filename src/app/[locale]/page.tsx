@@ -11,6 +11,7 @@ import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
+import WarmPhotos from "@/components/WarmPhotos";
 import { getCopy, plainText } from "@/lib/content";
 import { listEvents } from "@/lib/events";
 import { isLocale, type Locale } from "@/lib/locales";
@@ -76,6 +77,7 @@ export default async function Page({ params }: PageProps) {
         </main>
       </div>
       <Footer locale={locale} copy={copy} />
+      <WarmPhotos />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

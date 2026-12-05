@@ -52,7 +52,7 @@ export default async function EventPage({ params }: PageProps) {
           {copy["events.title1"]}
         </Link>
         <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[22px]">
-          <Image src={event.image} alt={event.title} fill className="object-cover" sizes="960px" />
+          <Image src={event.image} alt={event.title} fill className="object-cover" sizes="960px" unoptimized />
         </div>
         <h1 className="mt-8 font-ui text-4xl font-extrabold uppercase tracking-wide text-white">{event.title}</h1>
         <p className="mt-4 max-w-3xl text-lg font-light leading-8 text-ink">{event.description}</p>
