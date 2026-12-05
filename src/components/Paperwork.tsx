@@ -27,10 +27,15 @@ export default function Paperwork({ copy }: { copy: Copy }) {
               {copy["paperwork.without"]}
             </figcaption>
           </figure>
-          <div className="flex items-center justify-center text-brand" aria-hidden>
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" className="rotate-90 lg:rotate-0 rtl:lg:rotate-180">
-              <path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+          <div className="flex items-center justify-center" aria-hidden>
+            <Image
+              src="/brand/icons/paperwork-arrow.svg"
+              alt=""
+              width={108}
+              height={89}
+              unoptimized
+              className="rotate-90 lg:rotate-0 rtl:lg:rotate-180"
+            />
           </div>
           <figure className="relative overflow-hidden rounded-[22px] border-2 border-brand/70 shadow-[0_0_40px_rgba(255,98,73,0.25)]">
             <Image
