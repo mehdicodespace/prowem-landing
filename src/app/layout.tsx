@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { Barlow_Condensed, Bebas_Neue, Changa, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Ubuntu } from "next/font/google";
 import "./globals.css";
 import SystemLayer from "@/components/system/SystemLayer";
+import { getSiteUrl } from "@/lib/site-url";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas" });
 const condensed = Barlow_Condensed({ weight: ["600", "700"], style: ["italic"], subsets: ["latin"], variable: "--font-condensed" });
@@ -17,12 +18,14 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "Prowem", template: "%s · Prowem" },
-  description: "Organize matches, produce media, and grow your football club or event with Prowem.",
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(await getSiteUrl()),
+    title: { default: "Prowem", template: "%s · Prowem" },
+    description: "Organize matches, produce media, and grow your football club or event with Prowem.",
+    robots: { index: true, follow: true },
+  };
+}
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = (await headers()).get("x-locale");
