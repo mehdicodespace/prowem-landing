@@ -360,8 +360,16 @@ summary {
   animation: menu-fade 220ms ease;
 }
 
+.menu-overlay.is-closing {
+  animation: menu-fade-out 220ms ease forwards;
+}
+
 .menu-panel {
   animation: menu-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-panel.is-closing {
+  animation: menu-out 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes menu-fade {
@@ -388,6 +396,10 @@ summary {
   animation-name: menu-in-rtl;
 }
 
+[dir="rtl"] .menu-panel.is-closing {
+  animation-name: menu-out-rtl;
+}
+
 @keyframes menu-in-rtl {
   from {
     transform: translateX(100%);
@@ -395,6 +407,36 @@ summary {
 
   to {
     transform: translateX(0);
+  }
+}
+
+@keyframes menu-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-out {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes menu-out-rtl {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
   }
 }
 
