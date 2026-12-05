@@ -3,6 +3,8 @@ import { listEvents } from "@/lib/events";
 import { LOCALES } from "@/lib/locales";
 import { getSiteUrl } from "@/lib/site-url";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = await getSiteUrl();
   const pages: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
