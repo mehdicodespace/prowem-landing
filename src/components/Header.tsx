@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Copy } from "@/lib/content";
 import type { Locale } from "@/lib/locales";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -25,6 +26,8 @@ const UI = {
 
 export default function Header({ locale, copy }: { locale: Locale; copy: Copy }) {
   const [open, setOpen] = useState(false);
+  const [present, setPresent] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [desktopNav, setDesktopNav] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const openedAt = useRef(0);
@@ -43,7 +46,11 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
     const apply = () => {
       const wide = query.matches;
       setDesktopNav(wide);
-      if (wide) setOpen(false);
+      if (wide) {
+        setOpen(false);
+        setPresent(false);
+        setClosing(false);
+      }
     };
     apply();
     query.addEventListener("change", apply);
@@ -51,9 +58,12 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!present) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        setClosing(true);
+      }
     }
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -62,14 +72,36 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [present]);
+
+  useEffect(() => {
+    if (!closing) return;
+    const id = window.setTimeout(() => {
+      setPresent(false);
+      setClosing(false);
+    }, 280);
+    return () => window.clearTimeout(id);
+  }, [closing]);
+
+  function openMenu() {
+    openedAt.current = performance.now();
+    setClosing(false);
+    setPresent(true);
+    setOpen(true);
+  }
+
+  function closeMenu() {
+    if (!open || performance.now() - openedAt.current < 450) return;
+    setOpen(false);
+    setClosing(true);
+  }
 
   const links = NAV.map((item) => (
     <li key={item.key}>
       <Link
         href={`/${locale}${item.href}`}
         className="block cursor-pointer whitespace-nowrap border-b border-white/10 py-3.5 font-ui text-base font-semibold text-white/90 transition hover:text-white min-[1180px]:border-0 min-[1180px]:py-0 min-[1180px]:text-sm"
-        onClick={() => setOpen(false)}
+        onClick={closeMenu}
       >
         {copy[item.key]}
       </Link>
@@ -101,15 +133,11 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
             className="inline-flex size-10 cursor-pointer items-center justify-center min-[1180px]:hidden"
             aria-expanded={open}
             aria-controls={menuId}
-            onClick={() => {
-              openedAt.current = performance.now();
-              setOpen(true);
-            }}
+            onClick={openMenu}
             onPointerDown={(event) => {
               if (event.pointerType !== "touch") return;
               event.preventDefault();
-              openedAt.current = performance.now();
-              setOpen(true);
+              openMenu();
             }}
           >
             <span className="sr-only">{open ? ui.close : ui.menu}</span>
@@ -122,43 +150,36 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
         </div>
       </div>
 
-      {open && !desktopNav ? (
-        <div className="pointer-events-auto fixed inset-0 z-[60]">
-          <button
-            type="button"
-            className="menu-overlay absolute inset-0 bg-black/70"
-            aria-label={ui.close}
-            onClick={() => {
-              if (performance.now() - openedAt.current < 450) return;
-              setOpen(false);
-            }}
-          />
-          <nav id={menuId} className="menu-panel absolute inset-y-0 start-0 flex w-[min(86vw,22rem)] flex-col bg-[#101923] px-6 pb-8 pt-6 shadow-[8px_0_40px_rgba(0,0,0,0.45)]">
-            <div className="mb-6 flex items-center justify-between">
-              <Image src="/brand/logos/prowem.svg" alt="" width={140} height={26} className="h-7 w-auto" />
+      {present && !desktopNav
+        ? createPortal(
+            <div className="pointer-events-auto fixed inset-0 z-[80]">
               <button
                 type="button"
-                className="inline-flex size-10 items-center justify-center text-white"
-                onClick={() => {
-                  if (performance.now() - openedAt.current < 450) return;
-                  setOpen(false);
-                }}
-              >
-                <span className="sr-only">{ui.close}</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-            <ul className="flex flex-col">{links}</ul>
-            <div className="mt-auto flex flex-col gap-5 pt-8">
-              <Link href={`/dashboard?lang=${locale}`} className="inline-flex h-[3.25rem] items-center justify-center rounded-full bg-brand font-ui text-[15px] font-bold text-on-accent" onClick={() => setOpen(false)}>
-                {copy["nav.cta"]}
-              </Link>
-            </div>
-          </nav>
-        </div>
-      ) : null}
+                className={`menu-overlay absolute inset-0 bg-black/70 ${closing ? "is-closing" : ""}`}
+                aria-label={ui.close}
+                onClick={closeMenu}
+              />
+              <nav id={menuId} className={`menu-panel absolute inset-y-0 start-0 flex h-full w-[min(86vw,22rem)] flex-col bg-[#101923] px-6 pb-8 pt-6 shadow-[8px_0_40px_rgba(0,0,0,0.45)] ${closing ? "is-closing" : ""}`}>
+                <div className="mb-6 flex items-center justify-between">
+                  <Image src="/brand/logos/prowem.svg" alt="" width={140} height={26} className="h-7 w-auto" />
+                  <button type="button" className="inline-flex size-10 items-center justify-center text-white" onClick={closeMenu}>
+                    <span className="sr-only">{ui.close}</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                </div>
+                <ul className="flex flex-col">{links}</ul>
+                <div className="mt-auto flex flex-col gap-5 pt-8">
+                  <Link href={`/dashboard?lang=${locale}`} className="inline-flex h-[3.25rem] items-center justify-center rounded-full bg-brand font-ui text-[15px] font-bold text-on-accent" onClick={closeMenu}>
+                    {copy["nav.cta"]}
+                  </Link>
+                </div>
+              </nav>
+            </div>,
+            document.body,
+          )
+        : null}
     </header>
   );
 }
