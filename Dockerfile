@@ -11,6 +11,8 @@ RUN npm ci
 
 FROM hub.hamdocker.ir/library/node:22-bookworm-slim AS build
 WORKDIR /app
+ARG NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .

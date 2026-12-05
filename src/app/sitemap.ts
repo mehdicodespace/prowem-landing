@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { listEvents } from "@/lib/events";
 import { LOCALES } from "@/lib/locales";
+import { getSiteUrl } from "@/lib/site-url";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = await getSiteUrl();
   const pages: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
     url: `${base}/${locale}`,
     changeFrequency: "weekly",
