@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { Copy } from "@/lib/content";
 import type { Locale } from "@/lib/locales";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -27,6 +27,7 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
   const [open, setOpen] = useState(false);
   const [desktopNav, setDesktopNav] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const openedAt = useRef(0);
   const menuId = useId();
   const ui = UI[locale];
 
@@ -100,7 +101,16 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
             className="inline-flex size-10 cursor-pointer items-center justify-center min-[1180px]:hidden"
             aria-expanded={open}
             aria-controls={menuId}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              openedAt.current = performance.now();
+              setOpen(true);
+            }}
+            onPointerDown={(event) => {
+              if (event.pointerType !== "touch") return;
+              event.preventDefault();
+              openedAt.current = performance.now();
+              setOpen(true);
+            }}
           >
             <span className="sr-only">{open ? ui.close : ui.menu}</span>
             <span aria-hidden className="flex w-5 flex-col gap-1.5">
@@ -114,11 +124,26 @@ export default function Header({ locale, copy }: { locale: Locale; copy: Copy })
 
       {open && !desktopNav ? (
         <div className="pointer-events-auto fixed inset-0 z-[60]">
-          <button type="button" className="menu-overlay absolute inset-0 bg-black/70" aria-label={ui.close} onClick={() => setOpen(false)} />
+          <button
+            type="button"
+            className="menu-overlay absolute inset-0 bg-black/70"
+            aria-label={ui.close}
+            onClick={() => {
+              if (performance.now() - openedAt.current < 450) return;
+              setOpen(false);
+            }}
+          />
           <nav id={menuId} className="menu-panel absolute inset-y-0 start-0 flex w-[min(86vw,22rem)] flex-col bg-[#101923] px-6 pb-8 pt-6 shadow-[8px_0_40px_rgba(0,0,0,0.45)]">
             <div className="mb-6 flex items-center justify-between">
               <Image src="/brand/logos/prowem.svg" alt="" width={140} height={26} className="h-7 w-auto" />
-              <button type="button" className="inline-flex size-10 items-center justify-center text-white" onClick={() => setOpen(false)}>
+              <button
+                type="button"
+                className="inline-flex size-10 items-center justify-center text-white"
+                onClick={() => {
+                  if (performance.now() - openedAt.current < 450) return;
+                  setOpen(false);
+                }}
+              >
                 <span className="sr-only">{ui.close}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
